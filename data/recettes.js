@@ -155,4 +155,33 @@ window.RECETTES = [
     notes:
       "Dessaler par une première ébullition évite que le chou et le bouillon soient trop salés ; goûter l'eau après ce premier bouillon pour juger. Le cube de bouillon apporte lui aussi du sel : goûter avant d'en ajouter un deuxième. Le vert des poireaux ne se jette pas : émincé finement, il cuit très bien sous pression et parfume le bouillon. Le chou cuit plus régulièrement en quartiers qu'en moitiés. Garder le bouillon : il fait une très bonne soupe le lendemain.",
   },
+  {
+    id: "filets-poulet-panes-friteuse",
+    titre: "Filets de poulet panés croustillants à la friteuse",
+    legumes: [],
+    personnes: 4,
+    preparation: 25,
+    cuisson: 20,
+    ingredients: [
+      "700 à 800 g de filets de poulet",
+      "Pour l'enrobage, la moitié d'un sachet de 500 g de mélange Taiky « Bột chiên gà giòn » (Crispy Coating Mix) : 100 g pour la pâte + 150 g en poudre sèche (le sachet entier, 200 g + 300 g, suffit pour environ 1,5 kg)",
+      "150 ml d'eau froide (300 ml pour le sachet entier)",
+      "Facultatif : poivre, paprika ou piment, à mélanger à la poudre sèche",
+      "Huile de friture",
+    ],
+    etapes: [
+      "Sortir le poulet du frigo 15 minutes avant. Couper les filets en lanières de même épaisseur, 1,5 à 2 cm (ouvrir les filets épais en deux dans l'épaisseur). Les sécher au papier absorbant.",
+      "Faire la pâte : mélanger 100 g de poudre avec 150 ml d'eau froide jusqu'à une pâte lisse, sans grumeaux (proportions de la notice : 2 volumes de poudre pour 3 d'eau).",
+      "Verser 150 g de poudre dans un saladier ou un plat creux, pour l'enrobage à sec. Ajouter le poivre ou les épices si on veut. Pas de sel : le mélange est déjà salé.",
+      "Pour un enrobage bien hérissé : verser 2 c. à soupe de pâte dans la poudre sèche et frotter du bout des doigts pour former de petits grumeaux.",
+      "Préchauffer l'huile de la friteuse : 170–175 °C demandés sur la notice, soit un réglage à 185–190 °C sur ma friteuse (elle affiche environ 15 °C de plus que la température réelle). Vérifier au thermomètre avant la première fournée.",
+      "Tremper chaque lanière dans la pâte, laisser égoutter l'excédent, puis la rouler dans la poudre sèche en appuyant bien pour qu'elle accroche partout.",
+      "Tapoter doucement chaque morceau pour retirer la poudre fine qui n'a pas accroché, et le poser sur une grille ou une assiette. Laisser reposer 5 à 10 minutes : l'enrobage adhère mieux et ne se détache pas à la cuisson.",
+      "Frire par petites fournées, sans que les morceaux se touchent, 4 à 6 minutes pour des lanières de 1,5 à 2 cm, jusqu'à ce qu'ils soient bien dorés et remontent à la surface.",
+      "Première fournée : piquer le thermomètre au cœur du morceau le plus épais. Sortir à 72 °C : il finit de monter à 74 °C en 2 minutes de repos. Noter le temps qu'il a fallu et l'appliquer aux fournées suivantes.",
+      "Égoutter sur une grille plutôt que sur du papier absorbant (le dessous reste croustillant). Laisser l'huile revenir à température entre deux fournées.",
+    ],
+    notes:
+      "Températures : la notice demande 170–175 °C d'huile. Ma friteuse chauffe moins qu'elle n'affiche (réglée sur 180 °C, l'huile mesurée est à 165 °C) : régler sur 185–190 °C pour avoir 170–175 °C réels. L'huile perd 15 à 20 °C quand on plonge le poulet froid, c'est normal ; si elle chute plus, faire des fournées plus petites. Cuisson : le poulet doit atteindre 74 °C à cœur. Sur des lanières, la chaleur résiduelle ne fait gagner que 2 ou 3 degrés au repos, d'où la sortie à 72 °C. Le plus simple : thermomètre sur la première fournée pour trouver le bon temps, puis cuisson au minuteur pour les suivantes, tant que les lanières ont la même épaisseur. Des filets entiers non ouverts (3 cm ou plus) dorent trop avant que le cœur soit cuit : mieux vaut toujours les couper. Hygiène : jeter la pâte et la poudre qui ont touché le poulet cru, d'où l'intérêt de n'utiliser que la moitié du sachet ; refermer le sachet entamé et le garder au sec. La poudre contient du gluten (farine de blé).",
+  },
 ];
