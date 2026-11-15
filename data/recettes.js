@@ -184,4 +184,31 @@ window.RECETTES = [
     notes:
       "Températures : la notice demande 170–175 °C d'huile. Ma friteuse chauffe moins qu'elle n'affiche (réglée sur 180 °C, l'huile mesurée est à 165 °C) : régler sur 185–190 °C pour avoir 170–175 °C réels. L'huile perd 15 à 20 °C quand on plonge le poulet froid, c'est normal ; si elle chute plus, faire des fournées plus petites. Cuisson : le poulet doit atteindre 74 °C à cœur. Sur des lanières, la chaleur résiduelle ne fait gagner que 2 ou 3 degrés au repos, d'où la sortie à 72 °C. Le plus simple : thermomètre sur la première fournée pour trouver le bon temps, puis cuisson au minuteur pour les suivantes, tant que les lanières ont la même épaisseur. Des filets entiers non ouverts (3 cm ou plus) dorent trop avant que le cœur soit cuit : mieux vaut toujours les couper. Hygiène : jeter la pâte et la poudre qui ont touché le poulet cru, d'où l'intérêt de n'utiliser que la moitié du sachet ; refermer le sachet entamé et le garder au sec. La poudre contient du gluten (farine de blé).",
   },
+  {
+    id: "choucroute-fermentee-maison",
+    titre: "Choucroute fermentée maison",
+    legumes: [],
+    personnes: 6,
+    preparation: 60,
+    ingredients: [
+      "1 chou vert ou 1 chou rouge (environ 1 kg une fois le cœur enlevé)",
+      "Gros sel ou sel fin non iodé : 3 % du poids du chou râpé, soit 30 g pour 1 kg",
+      "1 bocal à joint (type Le Parfait) d'environ 1,5 L, ébouillanté",
+      "Pour la choucroute garnie : pommes de terre, beurre, épices (baies de genièvre, carvi ou cumin, laurier, poivre) et, si on veut, saucisses, lard ou viandes fumées",
+    ],
+    etapes: [
+      "Retirer les grandes feuilles abîmées du chou (en garder une ou deux, propres, pour la fin). Couper le chou en quartiers et enlever le cœur dur.",
+      "Râper le chou finement, à la mandoline ou au robot.",
+      "Peser le chou râpé et calculer 3 % de son poids en sel (30 g de sel pour 1 kg de chou).",
+      "Mélanger le chou et le sel dans un grand saladier en malaxant avec les mains, puis laisser dégorger 30 minutes : le chou ramollit et rend son jus.",
+      "Tasser le chou dans le bocal par petites couches, en appuyant fort avec le poing ou un pilon, jusqu'à ce que le jus remonte au-dessus. Verser aussi le jus resté dans le saladier.",
+      "Laisser au moins 3 cm de vide en haut du bocal. Couvrir avec une feuille de chou entière pliée et la caler (avec un petit poids ou un verre propre) pour que tout le chou reste sous le jus.",
+      "Fermer le bocal avec son joint et le poser sur une assiette (il peut déborder un peu). Laisser fermenter 3 semaines à température ambiante, à l'abri de la lumière.",
+      "Après 3 semaines, goûter : la choucroute doit être acidulée. La garder ensuite au frais, où elle se conserve plusieurs mois.",
+      "Pour la manger crue : la servir telle quelle, en salade ou en accompagnement.",
+      "Pour une choucroute garnie : rincer la choucroute si elle est très acide, puis la faire cuire doucement au moins 1 heure dans une cocotte avec du beurre, les épices, un peu d'eau ou de bouillon, et des pommes de terre épluchées ajoutées pour les 30 dernières minutes. Ajouter la charcuterie en même temps que les pommes de terre si on en met.",
+    ],
+    notes:
+      "Le sel : bien respecter 3 %, il empêche les mauvaises bactéries de se développer. Éviter le sel iodé ou avec antiagglomérant, qui peut gêner la fermentation. Pendant la fermentation : le bocal fait des bulles et le jus peut se troubler, c'est normal. Si le niveau du jus baisse, ajouter un peu d'eau salée à 3 % (30 g de sel par litre). Une fine pellicule blanche en surface peut s'enlever, mais si la choucroute sent mauvais, est visqueuse ou porte des moisissures colorées ou duveteuses, la jeter. Avec un chou rouge, on obtient une choucroute violette au goût un peu plus doux. Crue, elle garde tous ses probiotiques ; la cuisson les détruit mais adoucit l'acidité.",
+  },
 ];
