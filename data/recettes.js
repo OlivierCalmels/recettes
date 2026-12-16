@@ -211,4 +211,36 @@ window.RECETTES = [
     notes:
       "Le sel : bien respecter 3 %, il empêche les mauvaises bactéries de se développer. Éviter le sel iodé ou avec antiagglomérant, qui peut gêner la fermentation. Pendant la fermentation : le bocal fait des bulles et le jus peut se troubler, c'est normal. Si le niveau du jus baisse, ajouter un peu d'eau salée à 3 % (30 g de sel par litre). Une fine pellicule blanche en surface peut s'enlever, mais si la choucroute sent mauvais, est visqueuse ou porte des moisissures colorées ou duveteuses, la jeter. Avec un chou rouge, on obtient une choucroute violette au goût un peu plus doux. Crue, elle garde tous ses probiotiques ; la cuisson les détruit mais adoucit l'acidité.",
   },
+  {
+    id: "tomates-farcies",
+    titre: "Tomates farcies au four",
+    legumes: [],
+    personnes: 4,
+    preparation: 25,
+    cuisson: 45,
+    ingredients: [
+      "8 tomates moyennes, mûres mais fermes",
+      "500 g de chair à saucisse (ou moitié chair à saucisse, moitié bœuf haché)",
+      "1 oignon",
+      "2 gousses d'ail",
+      "1 petit bouquet de persil",
+      "1 œuf",
+      "50 g de chapelure, ou de pain rassis trempé dans un peu de lait",
+      "150 g de riz cru, à cuire dans le plat",
+      "Huile d'olive, thym, sel, poivre",
+    ],
+    etapes: [
+      "Couper un chapeau sur chaque tomate et les évider à la cuillère sans percer la peau. Garder la pulpe et le jus.",
+      "Saler l'intérieur des tomates et les retourner 15 minutes sur une grille ou du papier absorbant pour qu'elles rendent leur eau.",
+      "Préchauffer le four à 180 °C (chaleur statique ; 160–170 °C en chaleur tournante).",
+      "Faire revenir l'oignon et l'ail hachés 5 minutes dans un peu d'huile d'olive, puis laisser tiédir.",
+      "Mélanger la viande, l'oignon, l'ail, le persil haché, l'œuf et la chapelure. Poivrer, et saler peu : la chair à saucisse est déjà salée.",
+      "Mixer la pulpe et le jus des tomates, compléter avec de l'eau pour obtenir 400 ml et porter à ébullition. Répartir le riz au fond du plat et verser ce liquide chaud dessus.",
+      "Garnir les tomates sans trop tasser, les poser sur le riz, remettre les chapeaux. Ajouter un filet d'huile d'olive et du thym.",
+      "Enfourner 45 minutes à 180 °C. À mi-cuisson, vérifier le riz et ajouter un peu d'eau chaude s'il sèche.",
+      "C'est cuit quand les tomates sont fondantes et légèrement fripées, et la farce à 74 °C à cœur. Laisser reposer 5 minutes avant de servir.",
+    ],
+    notes:
+      "Grosses tomates : compter 55 à 60 minutes. Si le dessus brunit trop vite, couvrir d'une feuille d'aluminium. Sans riz dans le plat : verser juste un fond de pulpe et de jus, et arroser les tomates à mi-cuisson. Recette de base proposée par Claude, pas encore testée : ajuster les temps après le premier essai.",
+  },
 ];
