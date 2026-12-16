@@ -26,5 +26,10 @@
   <script src="data/legumes.js"></script>
   <script src="data/recettes.js"></script>
   <script src="assets/app.js"></script>
+  <script>
+    // Photos des recettes, gardées sur l'appareil pour la lecture sans réseau.
+    window.HORS_LIGNE = RECETTES.flatMap((r) => [r.photo, ...(r.photos || []).map((p) => p.src)]).filter(Boolean);
+  </script>
+  <script src="hors-ligne.js"></script>
 </body>
 </html>
