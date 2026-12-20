@@ -127,3 +127,5 @@ ol li, ul.plain li { margin-bottom: .35rem; }
 .galerie .photo { margin-bottom: .3rem; }
 .card.avec-photo { display: flex; gap: .8rem; align-items: center; padding: .6rem; }
 .card .vignette { width: 72px; height: 72px; flex: 0 0 72px; object-fit: cover; border-radius: 10px; }
+.boutons-recette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .5rem; }
+.boutons-recette .partager { margin: 0; }

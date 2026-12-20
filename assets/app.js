@@ -91,7 +91,10 @@
       <h1>${esc(r.titre)}</h1>
       <p class="muted">${esc(infos)}</p>
       ${r.photo ? `<img class="photo" src="${esc(r.photo)}" alt="${esc(r.titre)}">` : ""}
-      <button class="partager" type="button" id="partager">▦ QR code / partager</button>
+      <div class="boutons-recette">
+        <button class="partager" type="button" id="partager">▦ QR code / partager</button>
+        <button class="partager" type="button" id="copier-lien">🔗 Copier le lien</button>
+      </div>
       <h2>Ingrédients</h2>
       <ul class="plain">${(r.ingredients || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
       <h2>Étapes</h2>
@@ -101,6 +104,12 @@
     document.getElementById("partager").addEventListener("click", () => {
       qrOuvertIci = true;
       aller(`#/recette/${encodeURIComponent(r.id)}/qr`);
+    });
+    document.getElementById("copier-lien").addEventListener("click", async (ev) => {
+      const b = ev.currentTarget;
+      try { await navigator.clipboard.writeText(lienRecette(r)); b.textContent = "✓ Lien copié"; }
+      catch (e) { b.textContent = "Copie impossible"; }
+      setTimeout(() => { b.textContent = "🔗 Copier le lien"; }, 2000);
     });
     if (extra === "qr") ouvrirPartage(r);
   }
