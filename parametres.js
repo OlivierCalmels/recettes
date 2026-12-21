@@ -3,7 +3,8 @@
    <script src="parametres.js" data-depot="compte/depot"></script>
    data-depot sert au signalement ; sans lui, le dépôt est déduit de l'adresse github.io.
    data-base="nom" : base IndexedDB de la page (photos, documents), comptée dans la place utilisée.
-   Réglable dans la page : --pr-fond, --pr-encre, --pr-accent, --pr-accent-encre, et --pr-position:fixed si l'en-tête reste à l'écran. */
+   Réglable dans la page : --pr-fond, --pr-encre, --pr-accent, --pr-accent-encre, --pr-position:fixed si l'en-tête reste à l'écran,
+   --pr-haut et --pr-droite pour s'écarter d'un autre bouton. */
 {
   const racine = new URL('.', document.currentScript.src);
   const sw = navigator.serviceWorker;
@@ -24,7 +25,7 @@
     button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
     button:disabled{opacity:.6;cursor:default}
     svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    #ouvrir{position:var(--pr-position,absolute);z-index:1000;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));
+    #ouvrir{position:var(--pr-position,absolute);z-index:1000;top:calc(var(--pr-haut,12px) + env(safe-area-inset-top));right:calc(var(--pr-droite,12px) + env(safe-area-inset-right));
       width:46px;height:46px;padding:0;display:grid;place-items:center}
     #point{position:absolute;top:-5px;right:-5px;width:16px;height:16px;border-radius:50%;background:var(--a);border:2px solid var(--f)}
     [hidden]{display:none!important}
@@ -57,8 +58,8 @@
     <p id="copie" class="info" role="status"></p>
     <div id="qr" hidden></div>
     <h3>Un problème ?</h3>
-    <p>Réparer retélécharge tout le site. Ce que tu as enregistré est conservé.</p>
-    <button id="reparer" class="plein">Réparer</button>
+    <p>Retélécharge tout le site, sans attendre. Ce que tu as enregistré est conservé.</p>
+    <button id="reparer" class="plein">Forcer rechargement</button>
     <a id="signaler" class="plein" target="_blank" rel="noopener" hidden>Signaler un problème</a>
     <p id="aide" class="info" role="status"></p>
   </dialog>`;
@@ -199,7 +200,7 @@
     } catch { $('copie').textContent = 'Le QR code n’a pas pu être chargé. Réessaie avec Internet.'; }
   };
 
-  /* Réparer : tout est retéléchargé avant de remplacer la copie, donc un échec ne casse rien.
+  /* Forcer rechargement : tout est retéléchargé avant de remplacer la copie, donc un échec ne casse rien.
      localStorage et IndexedDB (progression, photos) ne sont jamais touchés. */
   $('reparer').onclick = async () => {
     $('reparer').disabled = true;
@@ -225,7 +226,7 @@
       try { sessionStorage.setItem('repare', 1); } catch {}
       location.reload();
     } catch {
-      $('aide').textContent = 'Réparation impossible : il faut une bonne connexion. Rien n’a été modifié.';
+      $('aide').textContent = 'Rechargement impossible : il faut une bonne connexion. Rien n’a été modifié.';
       $('reparer').disabled = false;
     }
   };
@@ -264,7 +265,7 @@
     if (sessionStorage.getItem('repare')) {
       sessionStorage.removeItem('repare');
       $('ouvrir').click();
-      $('aide').textContent = 'C’est réparé : tout le site a été retéléchargé.';
+      $('aide').textContent = 'C’est fait : tout le site a été retéléchargé.';
       $('aide').scrollIntoView({ block: 'nearest' });
     }
   } catch {}
