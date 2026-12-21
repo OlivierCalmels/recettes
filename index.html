@@ -1,11 +1,25 @@
 <!doctype html>
 <html lang="fr">
-<head><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Recettes">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#c2571a">
   <title>Mes recettes</title>
+  <meta name="description" content="Mes recettes maison et les temps de cuisson des légumes : cocotte-minute, vapeur, eau bouillante, four.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Recettes">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mes recettes">
+  <meta property="og:description" content="Mes recettes maison et les temps de cuisson des légumes : cocotte-minute, vapeur, eau bouillante, four.">
+  <meta property="og:url" content="https://oliviercalmels.github.io/recettes/">
+  <meta property="og:image" content="https://oliviercalmels.github.io/recettes/apercu.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="impression.css" media="print">
 </head>
 <body>
   <header class="top">
@@ -22,14 +36,10 @@
 
   <dialog id="partage" class="partage"></dialog>
 
-  <script src="assets/qrcode.js"></script>
+  <script src="qrcode.js"></script>
   <script src="data/legumes.js"></script>
   <script src="data/recettes.js"></script>
   <script src="assets/app.js"></script>
-  <script>
-    // Photos des recettes, gardées sur l'appareil pour la lecture sans réseau.
-    window.HORS_LIGNE = RECETTES.flatMap((r) => [r.photo, ...(r.photos || []).map((p) => p.src)]).filter(Boolean);
-  </script>
-  <script src="hors-ligne.js"></script>
+  <script src="parametres.js" data-depot="OlivierCalmels/recettes"></script>
 </body>
 </html>

@@ -9,6 +9,10 @@
   const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const duree = (t) => (t.min === t.max ? `${t.min} min` : `${t.min}–${t.max} min`);
 
+  // Enregistre sur l'appareil. Clés préfixées : tous les sites de la même adresse partagent ce stockage.
+  const lire = (k) => { try { return JSON.parse(localStorage.getItem(`recettes-${k}`)); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(`recettes-${k}`, JSON.stringify(v)); } catch (e) {} };
+
   // ---------- Pages ----------
   function accueil(params) {
     app.innerHTML = `
@@ -121,6 +125,13 @@
     return `${base}#/recette/${encodeURIComponent(r.id)}`;
   }
 
+  function qrSvg(texte) {
+    const q = window.qrcode(0, "M");
+    q.addData(texte);
+    q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+  }
+
   function ouvrirPartage(r) {
     const url = lienRecette(r);
     const local = /^file:/i.test(url);
@@ -128,7 +139,7 @@
     dlg.innerHTML = `
       <h2>${esc(r.titre)}</h2>
       <p class="muted">Scanne ce QR code avec l'appareil photo d'un téléphone pour ouvrir la recette.</p>
-      <div class="qr">${window.qrSvg ? window.qrSvg(url) : ""}</div>
+      <div class="qr">${window.qrcode ? qrSvg(url) : ""}</div>
       ${local ? `<p class="avert">Ce site est ouvert depuis un fichier local : le QR code ne fonctionnera que sur la version en ligne.</p>` : ""}
       <p class="lien">${esc(url)}</p>
       <div class="actions">
@@ -167,7 +178,15 @@
   //   #/recette/houmous-maison/qr  recette avec la fenêtre QR code ouverte
   let courant = "#/";
   let qrOuvertIci = false; // QR ouvert par le bouton (et non par un lien partagé)
-  try { courant = location.hash || "#/"; } catch (e) {}
+  // Sans vue dans l'adresse (icône de l'écran d'accueil), on rouvre la dernière, là où elle en était.
+  const derniere = lire("vue");
+  try {
+    if (location.hash) courant = location.hash;
+    else {
+      if (/^#\//.test(derniere?.h)) courant = derniere.h.replace(/\/qr$/, "");
+      history.replaceState(null, "", courant);
+    }
+  } catch (e) {}
 
   const chemin = (h) => h.split("?")[0];
   const page = (h) => chemin(h).split("/").slice(0, 3).join("/");
@@ -181,12 +200,18 @@
     if (type === "legume") pageLegume(decodeURIComponent(id || ""), extra);
     else if (type === "recette") pageRecette(decodeURIComponent(id || ""), extra);
     else accueil(params);
+    retenirVue();
   }
+
+  function retenirVue() { ecrire("vue", { h: courant, y: Math.round(scrollY) }); }
+  window.addEventListener("pagehide", retenirVue);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) retenirVue(); });
 
   // Met à jour l'adresse sans redessiner (ex. frappe dans la recherche).
   function remplacerUrl(h) {
     courant = h;
     try { history.replaceState(null, "", h); } catch (e) {}
+    retenirVue();
   }
 
   function aller(h, remplacer) {
@@ -211,6 +236,7 @@
     try { afficher(location.hash || "#/"); } catch (e) {}
   });
   afficher(courant);
+  if (derniere?.h === courant && derniere.y) scrollTo(0, derniere.y);
 
   // ---------- Minuteur ----------
   const box = document.getElementById("minuteur");
@@ -219,8 +245,12 @@
   let fin = 0, tick = null;
 
   function lancerMinuteur(minutes, label) {
+    demarrer(Date.now() + minutes * 60000, label);
+    ecrire("minuteur", { fin, label });
+  }
+  function demarrer(heureFin, label) {
     clearInterval(tick);
-    fin = Date.now() + minutes * 60000;
+    fin = heureFin;
     lbl.textContent = label;
     box.classList.remove("fini");
     box.hidden = false;
@@ -245,6 +275,9 @@
     } catch (e) {}
   }
   document.getElementById("minuteur-stop").addEventListener("click", () => {
-    clearInterval(tick); box.hidden = true;
+    clearInterval(tick); box.hidden = true; ecrire("minuteur", null);
   });
+  // Minuteur lancé avant de fermer la page : il reprend, ou signale qu'il a sonné depuis moins de 30 min.
+  const garde = lire("minuteur");
+  if (garde && garde.fin > Date.now() - 30 * 60000) demarrer(garde.fin, garde.label);
 })();

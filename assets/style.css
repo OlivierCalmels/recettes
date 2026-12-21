@@ -6,6 +6,11 @@
   --line: #ece4da;
   --accent: #c2571a;
   --accent-soft: #fbe9dc;
+  --pr-fond: var(--card);
+  --pr-encre: var(--text);
+  --pr-accent: var(--accent);
+  --pr-accent-encre: #fff;
+  --pr-position: fixed;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -16,6 +21,7 @@
     --line: #3a312b;
     --accent: #f08a4b;
     --accent-soft: #3d2a1e;
+    --pr-accent-encre: #1b1714;
   }
 }
 
@@ -33,7 +39,8 @@ a { color: var(--accent); }
   position: sticky; top: 0; z-index: 2;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
-  padding: .75rem 1rem;
+  min-height: 70px; display: flex; align-items: center;
+  padding: .75rem 70px .75rem 1rem;
 }
 .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--text); }
 
@@ -129,3 +136,20 @@ ol li, ul.plain li { margin-bottom: .35rem; }
 .card .vignette { width: 72px; height: 72px; flex: 0 0 72px; object-fit: cover; border-radius: 10px; }
 .boutons-recette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .5rem; }
 .boutons-recette .partager { margin: 0; }
+
+/* Impression : une recette tient en général sur une page A4. Le reste est dans impression.css. */
+@media print {
+  body { padding: 0 !important; }
+  main { max-width: none; padding: 0; }
+  .top, .back, .minuteur, .search { display: none !important; }
+  h1 { margin-top: 0; }
+  h2 { margin: 4mm 0 1.5mm; }
+  main > .photo { float: right; width: 62mm; margin: 0 0 3mm 8mm; }
+  main:not(:has(> .photo)) ul.plain { columns: 2; column-gap: 10mm; }
+  .galerie { display: inline-block; width: 48%; vertical-align: top; }
+  .times { columns: 2; column-gap: 10mm; }
+  .times li { padding: 1.5mm 0; }
+  .card { break-inside: avoid; }
+  .tabs { display: block; }
+  .tab[aria-selected="true"] { display: inline-block !important; }
+}

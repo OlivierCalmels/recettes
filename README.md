@@ -10,13 +10,23 @@ et recettes personnelles.
 - `data/legumes.js` : les légumes et leurs temps de cuisson
 - `data/recettes.js` : les recettes
 - `assets/` : style et logique (recherche, pages, minuteur, QR code de partage)
-- `assets/qrcode.js` : générateur de QR code (Kazuhiko Arase, licence MIT), sans dépendance externe
+- `parametres.js`, `sw.js`, `impression.css`, `qrcode.js` (Kazuhiko Arase, licence MIT) : modèles communs du dépôt privé `agents-skills`, à corriger là-bas d'abord
+- `404.html`, `apercu.jpg` : page introuvable et image de partage
 
 ## Ajouter un légume ou une recette
 
 Ajouter une entrée dans `data/legumes.js` ou `data/recettes.js` en suivant
 le modèle déjà présent. Une recette apparaît automatiquement sur la page des
 légumes listés dans son champ `legumes`.
+
+Une nouvelle photo se met dans `images/` **et** dans la liste `FICHIERS`, en haut de `sw.js` :
+sans cela, elle manquerait hors ligne.
+
+## Paramètres et hors ligne
+
+Le bouton en haut à droite donne la date de mise à jour, le mode hors ligne, la place utilisée,
+le partage, la réparation et le signalement d'un problème. La dernière page ouverte et le
+minuteur en cours sont gardés sur l'appareil.
 
 ## Publier sur GitHub Pages
 
