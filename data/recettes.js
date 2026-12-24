@@ -386,7 +386,7 @@ window.RECETTES = [
     id: "mille-feuilles-pommes-de-terre-forestiere",
     titre: "Mille-feuilles de pommes de terre à la forestière, accompagnés de leurs carottes rôties au miel",
     legumes: ["pomme-de-terre", "carotte"],
-    personnes: 8,
+    personnes: 4,
     preparation: 30,
     cuisson: 60,
     ingredients: [
@@ -425,6 +425,6 @@ window.RECETTES = [
       "Dressage : poser un mille-feuille et des carottes sur chaque assiette, napper de sauce et disposer les morceaux de morilles par-dessus. Ajouter des perles de truffe et râper un peu de truffe fraîche. Servir avec du mesclun pour la fraîcheur.",
     ],
     notes:
-      "D'après une recette de recettesdejulie.fr, quantités doublées (l'originale est pour 4). Conseils ajoutés par Claude : les morilles sont toxiques crues ou mal cuites, donc laisser mijoter la sauce plutôt 20 minutes que 15 ; filtrer le bouillon de trempage, qui peut contenir du sable ; la sauce peut demander plus de temps pour épaissir avec ces quantités.",
+      "D'après une recette de recettesdejulie.fr, avec des quantités deux fois plus généreuses que l'originale pour 4 personnes. Conseils ajoutés par Claude : les morilles sont toxiques crues ou mal cuites, donc laisser mijoter la sauce plutôt 20 minutes que 15 ; filtrer le bouillon de trempage, qui peut contenir du sable ; la sauce peut demander plus de temps pour épaissir avec ces quantités.",
   },
 ];
