@@ -9,6 +9,7 @@
 //   cuisson: 25,                     // minutes
 //   ingredients: ["600 g de carottes", "30 g de beurre"],
 //   etapes: ["Éplucher les carottes…", "…"],
+//   // Les quantités entre accolades marchent aussi dans les étapes.
 //   // Recette en plusieurs parties : glisser { partie: "Sauce" } dans ingredients ou etapes, avant les lignes concernées.
 //   notes: "Facultatif",
 //   photo: "images/mon-plat.jpg",  // facultatif, photo dans le dossier images/
@@ -420,21 +421,21 @@ window.RECETTES = [
     ],
     etapes: [
       { partie: "Sauce aux champignons (morilles et truffe), étape 1" },
-      "Réhydrater les morilles au moins 20 minutes dans le bouillon de légumes froid. Pendant ce temps, préparer les mille-feuilles et les carottes.",
+      "Réhydrater les {40} g de morilles au moins 20 minutes dans les {800} ml de bouillon de légumes froid. Pendant ce temps, préparer les mille-feuilles et les carottes.",
       { partie: "Mille-feuilles de pommes de terre" },
-      "Préchauffer le four à 180 °C. Laver les pommes de terre sans les éplucher et les couper en fines rondelles à la mandoline.",
-      "Faire fondre le beurre avec l'ail écrasé dans une petite casserole.",
-      "Sur une plaque couverte de papier cuisson, monter les mille-feuilles : une couche de pommes de terre, un peu de beurre à l'ail au pinceau, 1 c. à café de parmesan, et recommencer jusqu'à 8 couches. Un cercle à pâtisserie de 8 cm aide à les garder bien droits.",
+      "Préchauffer le four à 180 °C. Laver les {1000} g de pommes de terre sans les éplucher et les couper en fines rondelles à la mandoline.",
+      "Faire fondre les {150} g de beurre avec {2|gousse d'ail écrasée|gousses d'ail écrasées} dans une petite casserole.",
+      "Sur une plaque couverte de papier cuisson, monter les mille-feuilles : une couche de pommes de terre, un peu de beurre à l'ail au pinceau, 1 c. à café de parmesan, et recommencer jusqu'à 8 couches (compter {200} g de parmesan en tout). Un cercle à pâtisserie de 8 cm aide à les garder bien droits.",
       "Enfourner 45 minutes à 180 °C : les 20 premières minutes sous une feuille d'aluminium, puis 25 minutes à découvert pour gratiner.",
       { partie: "Carottes rôties au miel et au gingembre" },
-      "Pendant la cuisson des mille-feuilles (5 minutes de préparation) : dans un grand saladier, mélanger l'huile d'olive, l'ail haché, le gingembre et le miel, puis y enrober les carottes.",
-      "Étaler les carottes à plat sur une plaque couverte de papier cuisson et parsemer d'échalote finement hachée. Les enfourner 25 minutes à 180 °C, au moment où l'on retire l'aluminium des mille-feuilles : tout sera prêt en même temps.",
+      "Pendant la cuisson des mille-feuilles (5 minutes de préparation) : dans un grand saladier, mélanger {4} c. à soupe d'huile d'olive, {4|gousse d'ail hachée|gousses d'ail hachées}, {4} c. à café de gingembre râpé et {4} c. à café de miel, puis y enrober les {600} g de mini carottes.",
+      "Étaler les carottes à plat sur une plaque couverte de papier cuisson et parsemer de {2|échalote finement hachée|échalotes finement hachées}. Les enfourner 25 minutes à 180 °C, au moment où l'on retire l'aluminium des mille-feuilles : tout sera prêt en même temps.",
       { partie: "Sauce aux champignons (morilles et truffe), étape 2" },
       "Égoutter et presser délicatement les morilles en gardant le bouillon. Les couper en deux, ou plus si elles sont grosses.",
-      "Faire revenir l'échalote finement hachée dans le beurre à la poêle, puis ajouter les morilles et les faire griller légèrement.",
-      "Ajouter le bouillon des morilles, la crème et le vin blanc. Laisser mijoter 15 à 20 minutes en remuant régulièrement, jusqu'à une sauce onctueuse. Saler et poivrer.",
+      "Faire revenir {2|échalote finement hachée|échalotes finement hachées} dans {2} c. à soupe de beurre à la poêle, puis ajouter les morilles et les faire griller légèrement.",
+      "Ajouter le bouillon des morilles ({800} ml au départ), {600} ml de crème et {200} ml de vin blanc. Laisser mijoter 15 à 20 minutes en remuant régulièrement, jusqu'à une sauce onctueuse. Saler et poivrer.",
       { partie: "Dressage" },
-      "Poser un mille-feuille et des carottes sur chaque assiette, napper de sauce et disposer les morceaux de morilles par-dessus. Ajouter des perles de truffe et râper un peu de truffe fraîche. Servir avec du mesclun pour la fraîcheur.",
+      "Poser un mille-feuille et des carottes sur chaque assiette, napper de sauce et disposer les morceaux de morilles par-dessus. Répartir {2|pot|pots} de perles de truffe et râper la truffe fraîche ({120} g en tout). Servir avec du mesclun pour la fraîcheur.",
     ],
     notes:
       "D'après une recette de recettesdejulie.fr, quantités de base pour 8 personnes, divisées par 2 pour 4. Conseils ajoutés par Claude : les morilles sont toxiques crues ou mal cuites, donc laisser mijoter la sauce plutôt 20 minutes que 15 ; filtrer le bouillon de trempage, qui peut contenir du sable ; la sauce peut demander plus de temps pour épaissir pour 8 personnes.",

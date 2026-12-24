@@ -126,7 +126,7 @@
       </div>` : ""}
       ${listeEnParties(r.ingredients, "ul", (i) => quantites(i, facteur))}
       <h2>Étapes</h2>
-      ${listeEnParties(r.etapes, "ol", (e) => e)}
+      ${listeEnParties(r.etapes, "ol", (e) => quantites(e, facteur))}
       ${r.notes ? `<h2>Notes</h2><p>${esc(r.notes)}</p>` : ""}
       ${(r.photos || []).length ? `<h2>Photos</h2>${r.photos.map((p) => `<figure class="galerie"><img class="photo" src="${esc(p.src)}" alt="${esc(p.legende || r.titre)}" loading="lazy">${p.legende ? `<figcaption class="muted">${esc(p.legende)}</figcaption>` : ""}</figure>`).join("")}` : ""}`;
     app.querySelectorAll("[data-pers]").forEach((b) =>
