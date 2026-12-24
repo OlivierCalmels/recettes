@@ -6,7 +6,7 @@ const NOM = 'hors-ligne:/recettes/'; // unique : tous les sites de oliviercalmel
 const FICHIERS = [
   './', '404.html', 'impression.css', 'parametres.js', 'qrcode.js', 'manifest.webmanifest',
   'assets/app.js', 'assets/style.css', 'data/legumes.js', 'data/recettes.js',
-  'apple-touch-icon.png', 'icone-192.png', 'icone-512.png',
+  'icone-cocotte-180.png', 'icone-cocotte-192.png', 'icone-cocotte-512.png',
   'images/aubergines-parmigiana.jpg',
   'images/chips-maison-egouttage.jpg',
   'images/chips-maison-torchon.jpg',
