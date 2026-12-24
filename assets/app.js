@@ -86,10 +86,20 @@
     );
   }
 
-  function pageRecette(id, extra) {
+  // Dans une recette à `portions`, une quantité entre accolades suit le nombre de personnes.
+  const quantites = (texte, facteur) =>
+    String(texte).replace(/\{(\d+(?:[.,]\d+)?)\}/g, (_, n) =>
+      (Math.round(parseFloat(n.replace(",", ".")) * facteur * 100) / 100).toLocaleString("fr-FR"));
+
+  function pageRecette(id, extra, params) {
     const r = RECETTES.find((x) => x.id === id);
     if (!r) return introuvable();
-    const infos = [r.personnes && `${r.personnes} pers.`, r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
+    const choix = r.portions || [];
+    const demande = Number(params.get("pers"));
+    const pers = choix.includes(demande) ? demande : r.personnes;
+    const facteur = r.personnes ? pers / r.personnes : 1;
+    const suite = pers === r.personnes ? "" : `?pers=${pers}`;
+    const infos = [pers && `${pers} pers.`, r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
     app.innerHTML = `
       <a class="back" href="#/">← Accueil</a>
       <h1>${esc(r.titre)}</h1>
@@ -100,29 +110,39 @@
         <button class="partager" type="button" id="copier-lien">🔗 Copier le lien</button>
       </div>
       <h2>Ingrédients</h2>
-      <ul class="plain">${(r.ingredients || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      ${choix.length ? `<div class="tabs pas-imprimer" role="tablist" aria-label="Nombre de personnes">
+        ${choix.map((n) => `<button class="tab" type="button" role="tab" aria-selected="${n === pers}" data-pers="${n}">${n} personnes</button>`).join("")}
+      </div>` : ""}
+      <ul class="plain">${(r.ingredients || []).map((i) => `<li>${esc(quantites(i, facteur))}</li>`).join("")}</ul>
       <h2>Étapes</h2>
       <ol>${(r.etapes || []).map((e) => `<li>${esc(e)}</li>`).join("")}</ol>
       ${r.notes ? `<h2>Notes</h2><p>${esc(r.notes)}</p>` : ""}
       ${(r.photos || []).length ? `<h2>Photos</h2>${r.photos.map((p) => `<figure class="galerie"><img class="photo" src="${esc(p.src)}" alt="${esc(p.legende || r.titre)}" loading="lazy">${p.legende ? `<figcaption class="muted">${esc(p.legende)}</figcaption>` : ""}</figure>`).join("")}` : ""}`;
+    app.querySelectorAll("[data-pers]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const n = +b.dataset.pers;
+        aller(`#/recette/${encodeURIComponent(r.id)}${n === r.personnes ? "" : `?pers=${n}`}`, true);
+        app.querySelector(`[data-pers="${n}"]`).focus({ preventScroll: true });
+      })
+    );
     document.getElementById("partager").addEventListener("click", () => {
       qrOuvertIci = true;
-      aller(`#/recette/${encodeURIComponent(r.id)}/qr`);
+      aller(`#/recette/${encodeURIComponent(r.id)}/qr${suite}`);
     });
     document.getElementById("copier-lien").addEventListener("click", async (ev) => {
       const b = ev.currentTarget;
-      try { await navigator.clipboard.writeText(lienRecette(r)); b.textContent = "✓ Lien copié"; }
+      try { await navigator.clipboard.writeText(lienRecette(r, suite)); b.textContent = "✓ Lien copié"; }
       catch (e) { b.textContent = "Copie impossible"; }
       setTimeout(() => { b.textContent = "🔗 Copier le lien"; }, 2000);
     });
-    if (extra === "qr") ouvrirPartage(r);
+    if (extra === "qr") ouvrirPartage(r, suite);
   }
 
   // ---------- Partage (QR code) ----------
-  function lienRecette(r) {
+  function lienRecette(r, suite) {
     let base = "";
     try { base = location.href.split("#")[0]; } catch (e) {}
-    return `${base}#/recette/${encodeURIComponent(r.id)}`;
+    return `${base}#/recette/${encodeURIComponent(r.id)}${suite}`;
   }
 
   function qrSvg(texte) {
@@ -132,8 +152,8 @@
     return q.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
   }
 
-  function ouvrirPartage(r) {
-    const url = lienRecette(r);
+  function ouvrirPartage(r, suite) {
+    const url = lienRecette(r, suite);
     const local = /^file:/i.test(url);
     const dlg = document.getElementById("partage");
     dlg.innerHTML = `
@@ -152,7 +172,7 @@
       // Fermeture par le bouton ou Échap : on revient à la recette dans l'historique.
       if (!/\/qr$/.test(chemin(courant))) return;
       if (qrOuvertIci) { qrOuvertIci = false; history.back(); }
-      else aller(`#/recette/${encodeURIComponent(r.id)}`, true);
+      else aller(`#/recette/${encodeURIComponent(r.id)}${suite}`, true);
     };
     dlg.querySelector('[data-act="copier"]').addEventListener("click", async (ev) => {
       const b = ev.currentTarget;
@@ -176,6 +196,7 @@
   //   #/?q=tomate                  recherche sur l'accueil
   //   #/legume/carotte/vapeur      légume + mode de cuisson
   //   #/recette/houmous-maison/qr  recette avec la fenêtre QR code ouverte
+  //   #/recette/<id>?pers=8        recette à portions, nombre de personnes choisi
   let courant = "#/";
   let qrOuvertIci = false; // QR ouvert par le bouton (et non par un lien partagé)
   // Sans vue dans l'adresse (icône de l'écran d'accueil), on rouvre la dernière, là où elle en était.
@@ -183,7 +204,7 @@
   try {
     if (location.hash) courant = location.hash;
     else {
-      if (/^#\//.test(derniere?.h)) courant = derniere.h.replace(/\/qr$/, "");
+      if (/^#\//.test(derniere?.h)) courant = derniere.h.replace(/\/qr(?=$|\?)/, "");
       history.replaceState(null, "", courant);
     }
   } catch (e) {}
@@ -198,7 +219,7 @@
     const [, type, id, extra] = chemin(courant).split("/");
     const params = new URLSearchParams(courant.split("?")[1] || "");
     if (type === "legume") pageLegume(decodeURIComponent(id || ""), extra);
-    else if (type === "recette") pageRecette(decodeURIComponent(id || ""), extra);
+    else if (type === "recette") pageRecette(decodeURIComponent(id || ""), extra, params);
     else accueil(params);
     retenirVue();
   }
