@@ -4,7 +4,7 @@
 //   titre: "Carottes Vichy",
 //   legumes: ["carotte"],            // ids des légumes concernés (lien depuis leur page)
 //   personnes: 4,
-//   portions: [4, 8],                // facultatif, sélecteur de personnes ; écrire alors les quantités pour `personnes`, entre accolades : "{600} g de carottes"
+//   portions: [4, 8],                // facultatif, sélecteur de personnes ; écrire alors les quantités pour `personnes`, entre accolades : "{600} g de carottes", "{2|gousse|gousses} d'ail"
 //   preparation: 10,                 // minutes
 //   cuisson: 25,                     // minutes
 //   ingredients: ["600 g de carottes", "30 g de beurre"],
@@ -387,28 +387,28 @@ window.RECETTES = [
     id: "mille-feuilles-pommes-de-terre-forestiere",
     titre: "Mille-feuilles de pommes de terre à la forestière, accompagnés de leurs carottes rôties au miel",
     legumes: ["pomme-de-terre", "carotte"],
-    personnes: 4,
+    personnes: 8,
     portions: [4, 8],
     preparation: 30,
     cuisson: 60,
     ingredients: [
-      "Mille-feuilles : {1} kg de pommes de terre à chair ferme",
+      "Mille-feuilles : {1000} g de pommes de terre à chair ferme",
       "Mille-feuilles : {150} g de beurre",
-      "Mille-feuilles : {2} gousses d'ail",
+      "Mille-feuilles : {2|gousse|gousses} d'ail",
       "Mille-feuilles : {200} g de parmesan râpé",
       "Sauce : {40} g de morilles déshydratées",
       "Sauce : {800} ml de bouillon de légumes froid",
       "Sauce : {600} ml de crème fraîche liquide entière",
       "Sauce : {200} ml de vin blanc",
-      "Sauce : {2} échalotes",
+      "Sauce : {2|échalote|échalotes}",
       "Sauce : {2} c. à soupe de beurre",
       "Sauce : sel, poivre",
       "Sauce : {120} g de truffes fraîches",
-      "Sauce : {2} pots de perles de truffe",
+      "Sauce : {2|pot|pots} de perles de truffe",
       "Carottes : {600} g de mini carottes",
       "Carottes : {4} c. à soupe d'huile d'olive",
-      "Carottes : {4} gousses d'ail",
-      "Carottes : {2} échalotes",
+      "Carottes : {4|gousse|gousses} d'ail",
+      "Carottes : {2|échalote|échalotes}",
       "Carottes : {4} c. à café de gingembre fraîchement râpé",
       "Carottes : {4} c. à café de miel à la truffe (ou d'un autre miel liquide)",
       "Facultatif, pour servir : du mesclun",
@@ -427,6 +427,6 @@ window.RECETTES = [
       "Dressage : poser un mille-feuille et des carottes sur chaque assiette, napper de sauce et disposer les morceaux de morilles par-dessus. Ajouter des perles de truffe et râper un peu de truffe fraîche. Servir avec du mesclun pour la fraîcheur.",
     ],
     notes:
-      "D'après une recette de recettesdejulie.fr, avec des quantités deux fois plus généreuses que l'originale pour 4 personnes. Conseils ajoutés par Claude : les morilles sont toxiques crues ou mal cuites, donc laisser mijoter la sauce plutôt 20 minutes que 15 ; filtrer le bouillon de trempage, qui peut contenir du sable ; la sauce peut demander plus de temps pour épaissir avec ces quantités.",
+      "D'après une recette de recettesdejulie.fr, quantités de base pour 8 personnes, divisées par 2 pour 4. Conseils ajoutés par Claude : les morilles sont toxiques crues ou mal cuites, donc laisser mijoter la sauce plutôt 20 minutes que 15 ; filtrer le bouillon de trempage, qui peut contenir du sable ; la sauce peut demander plus de temps pour épaissir pour 8 personnes.",
   },
 ];

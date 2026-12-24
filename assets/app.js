@@ -87,9 +87,12 @@
   }
 
   // Dans une recette à `portions`, une quantité entre accolades suit le nombre de personnes.
+  // {2|gousse|gousses} accorde aussi le mot : « 1 gousse », « 2 gousses ».
   const quantites = (texte, facteur) =>
-    String(texte).replace(/\{(\d+(?:[.,]\d+)?)\}/g, (_, n) =>
-      (Math.round(parseFloat(n.replace(",", ".")) * facteur * 100) / 100).toLocaleString("fr-FR"));
+    String(texte).replace(/\{(\d+(?:[.,]\d+)?)(?:\|([^|}]*)\|([^|}]*))?\}/g, (_, n, un, plusieurs) => {
+      const q = Math.round(parseFloat(n.replace(",", ".")) * facteur * 100) / 100;
+      return q.toLocaleString("fr-FR") + (un ? ` ${q < 2 ? un : plusieurs}` : "");
+    });
 
   function pageRecette(id, extra, params) {
     const r = RECETTES.find((x) => x.id === id);
@@ -196,7 +199,7 @@
   //   #/?q=tomate                  recherche sur l'accueil
   //   #/legume/carotte/vapeur      légume + mode de cuisson
   //   #/recette/houmous-maison/qr  recette avec la fenêtre QR code ouverte
-  //   #/recette/<id>?pers=8        recette à portions, nombre de personnes choisi
+  //   #/recette/<id>?pers=4        recette à portions, nombre de personnes choisi
   let courant = "#/";
   let qrOuvertIci = false; // QR ouvert par le bouton (et non par un lien partagé)
   // Sans vue dans l'adresse (icône de l'écran d'accueil), on rouvre la dernière, là où elle en était.

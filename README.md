@@ -44,4 +44,4 @@ redonnent exactement la même vue :
 - `#/?q=tarte` : accueil avec la recherche remplie
 - `#/legume/carotte/vapeur` : un légume avec le mode de cuisson choisi
 - `#/recette/houmous-maison/qr` : une recette avec la fenêtre QR code ouverte
-- `#/recette/<id>?pers=8` : une recette à `portions` avec le nombre de personnes choisi
+- `#/recette/<id>?pers=4` : une recette à `portions` avec le nombre de personnes choisi
