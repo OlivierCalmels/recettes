@@ -47,6 +47,7 @@ a { color: var(--accent); }
 main { max-width: 760px; margin: 0 auto; padding: 1rem; }
 h1 { font-size: 1.6rem; margin: .5rem 0 .25rem; }
 h2 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+h3 { font-size: 1rem; margin: 1.1rem 0 .35rem; color: var(--accent); }
 .muted { color: var(--muted); }
 .back { display: inline-block; margin-bottom: .5rem; text-decoration: none; }
 
@@ -144,6 +145,7 @@ ol li, ul.plain li { margin-bottom: .35rem; }
   .top, .back, .minuteur, .search { display: none !important; }
   h1 { margin-top: 0; }
   h2 { margin: 4mm 0 1.5mm; }
+  h3 { margin: 3mm 0 1mm; }
   main > .photo { float: right; width: 62mm; margin: 0 0 3mm 8mm; }
   main:not(:has(> .photo)) ul.plain { columns: 2; column-gap: 10mm; }
   .galerie { display: inline-block; width: 48%; vertical-align: top; }

@@ -94,6 +94,14 @@
       return q.toLocaleString("fr-FR") + (un ? ` ${q < 2 ? un : plusieurs}` : "");
     });
 
+  // Liste d'ingrédients ou d'étapes. Une entrée { partie: "Sauce" } ouvre une nouvelle partie, avec son titre.
+  const listeEnParties = (entrees, balise, texte) => {
+    const parties = [{ lignes: [] }];
+    (entrees || []).forEach((e) => (e.partie ? parties.push({ titre: e.partie, lignes: [] }) : parties.at(-1).lignes.push(e)));
+    return parties.filter((p) => p.lignes.length).map((p) =>
+      `${p.titre ? `<h3>${esc(p.titre)}</h3>` : ""}<${balise}${balise === "ul" ? ' class="plain"' : ""}>${p.lignes.map((l) => `<li>${esc(texte(l))}</li>`).join("")}</${balise}>`).join("");
+  };
+
   function pageRecette(id, extra, params) {
     const r = RECETTES.find((x) => x.id === id);
     if (!r) return introuvable();
@@ -116,9 +124,9 @@
       ${choix.length ? `<div class="tabs pas-imprimer" role="tablist" aria-label="Nombre de personnes">
         ${choix.map((n) => `<button class="tab" type="button" role="tab" aria-selected="${n === pers}" data-pers="${n}">${n} personnes</button>`).join("")}
       </div>` : ""}
-      <ul class="plain">${(r.ingredients || []).map((i) => `<li>${esc(quantites(i, facteur))}</li>`).join("")}</ul>
+      ${listeEnParties(r.ingredients, "ul", (i) => quantites(i, facteur))}
       <h2>Étapes</h2>
-      <ol>${(r.etapes || []).map((e) => `<li>${esc(e)}</li>`).join("")}</ol>
+      ${listeEnParties(r.etapes, "ol", (e) => e)}
       ${r.notes ? `<h2>Notes</h2><p>${esc(r.notes)}</p>` : ""}
       ${(r.photos || []).length ? `<h2>Photos</h2>${r.photos.map((p) => `<figure class="galerie"><img class="photo" src="${esc(p.src)}" alt="${esc(p.legende || r.titre)}" loading="lazy">${p.legende ? `<figcaption class="muted">${esc(p.legende)}</figcaption>` : ""}</figure>`).join("")}` : ""}`;
     app.querySelectorAll("[data-pers]").forEach((b) =>
