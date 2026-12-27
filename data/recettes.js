@@ -440,4 +440,37 @@ window.RECETTES = [
     notes:
       "D'après une recette de recettesdejulie.fr, quantités de base pour 8 personnes, divisées par 2 pour 4. Conseils ajoutés par Claude : les morilles sont toxiques crues ou mal cuites, donc laisser mijoter la sauce plutôt 20 minutes que 15 ; filtrer le bouillon de trempage, qui peut contenir du sable ; la sauce peut demander plus de temps pour épaissir pour 8 personnes.",
   },
+  {
+    id: "orzotto-lardons-potimarron",
+    titre: "Orzotto, lardons et potimarron",
+    photo: "images/orzotto-lardons-potimarron.jpg",
+    legumes: [],
+    personnes: 4,
+    preparation: 5,
+    cuisson: 20,
+    ingredients: [
+      "350 g de risoni (orzo, petites pâtes en forme de grains de riz)",
+      "400 g de potimarron ou de citrouille en cubes",
+      "150 g de lardons fumés",
+      "100 g de grana padano râpé",
+      "1 oignon jaune",
+      "1 botte de ciboulette",
+      "1 poignée d'amandes émondées",
+      "2 cubes de bouillon de volaille",
+      "2 c. à soupe d'huile d'olive",
+      "Fleur de sel, poivre noir",
+      "Facultatif : 150 ml de vin blanc sec (sauvignon)",
+    ],
+    etapes: [
+      "Dissoudre les 2 cubes de bouillon dans 1 L d'eau chaude. Hacher l'oignon, ciseler la ciboulette et concasser les amandes.",
+      "Dans une grande sauteuse à feu moyen-vif, dorer les lardons 5 minutes. Les réserver.",
+      "Dans la même sauteuse, verser les 2 c. à soupe d'huile d'olive et faire revenir l'oignon et les cubes de potimarron 5 minutes.",
+      "Ajouter les 350 g de risoni et remuer 1 minute. Avec du vin blanc, le verser maintenant et laisser évaporer.",
+      "Verser les trois quarts du bouillon et cuire environ 10 minutes à feu moyen en remuant souvent, jusqu'à ce que les pâtes et le potimarron soient tendres. Ajouter le reste du bouillon au fur et à mesure, si besoin.",
+      "Hors du feu, incorporer la plus grande partie du grana padano et la moitié des lardons. Goûter avant de saler, puis poivrer.",
+      "Servir avec le reste des lardons et du fromage, les amandes et la ciboulette.",
+    ],
+    notes:
+      "25 minutes au total. Ingrédients et quantités d'après la recette de Picnic. Étapes, quantité d'eau et temps de chaque étape proposés par Claude, à remplacer par ceux de Picnic. Variante : une demi-courge butternut à la place du potimarron.",
+  },
 ];

@@ -7,6 +7,7 @@ const FICHIERS = [
   './', '404.html', 'impression.css', 'parametres.js', 'qrcode.js', 'manifest.webmanifest',
   'assets/app.js', 'assets/style.css', 'data/legumes.js', 'data/recettes.js',
   'icone-cocotte-180.png', 'icone-cocotte-192.png', 'icone-cocotte-512.png',
+  'apple-touch-icon.png', // ancienne adresse, gardée exprès : une page en cache peut encore la demander
   'images/aubergines-parmigiana.jpg',
   'images/chips-maison-egouttage.jpg',
   'images/chips-maison-torchon.jpg',
@@ -15,6 +16,7 @@ const FICHIERS = [
   'images/jarret-cocotte.jpg',
   'images/jarret-legumes-prepares.jpg',
   'images/nouilles-sautees-poulet-poivrons.jpg',
+  'images/orzotto-lardons-potimarron.jpg',
   'images/saucisses-boulettes-ble-tomate.jpg',
   'images/saucisses-lentilles.jpg',
   'images/tarte-aux-courgettes.jpg'
