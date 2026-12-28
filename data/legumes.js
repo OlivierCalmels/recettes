@@ -26,6 +26,49 @@ window.MODES = {
 // "min" = encore un peu croquant, "max" = fondant.
 window.LEGUMES = [
   {
+    id: "brocoli",
+    nom: "Brocoli",
+    icone: "🥦",
+    saison: "Juin à novembre",
+    preparation:
+      "Rincer, détacher les fleurettes en bouquets de même taille. Garder la tige : la peler et la couper en rondelles.",
+    test: "Cuit quand il est bien vert et que la pointe d'un couteau entre dans la tige sans forcer.",
+    cuissons: {
+      cocotte: [
+        { decoupe: "Petites fleurettes (2–3 cm)", min: 1, max: 2 },
+        { decoupe: "Bouquets moyens (4–5 cm)", min: 2, max: 3 },
+        { decoupe: "Tige pelée, en rondelles (1 cm)", min: 2, max: 3 },
+        { decoupe: "Brocoli entier", min: 4, max: 5 },
+      ],
+      vapeur: [
+        { decoupe: "Petites fleurettes (2–3 cm)", min: 4, max: 6 },
+        { decoupe: "Bouquets moyens (4–5 cm)", min: 7, max: 10 },
+        { decoupe: "Tige pelée, en rondelles (1 cm)", min: 7, max: 10 },
+        { decoupe: "Brocoli entier", min: 12, max: 15 },
+        { decoupe: "Fleurettes surgelées", min: 10, max: 12 },
+      ],
+      eau: [
+        { decoupe: "Petites fleurettes (2–3 cm)", min: 3, max: 5 },
+        { decoupe: "Bouquets moyens (4–5 cm)", min: 5, max: 8 },
+        { decoupe: "Tige pelée, en rondelles (1 cm)", min: 5, max: 8 },
+        { decoupe: "Brocoli entier", min: 8, max: 10 },
+        { decoupe: "Fleurettes surgelées", min: 6, max: 7 },
+      ],
+      four: [
+        { decoupe: "Bouquets moyens (4–5 cm)", min: 15, max: 20 },
+        { decoupe: "Tige pelée, en rondelles (1 cm)", min: 20, max: 25 },
+        { decoupe: "Tranches épaisses (2 cm)", min: 20, max: 25 },
+      ],
+    },
+    conseils: [
+      "À l'eau, cuire à gros bouillons et sans couvercle : il reste bien vert.",
+      "Le passer aussitôt sous l'eau très froide arrête la cuisson et fixe la couleur.",
+      "Il ramollit très vite : surveiller dès le temps minimum.",
+      "Pour une purée ou une soupe, viser le temps maximum.",
+      "Au four, bien sécher les fleurettes avant de les huiler pour qu'elles dorent.",
+    ],
+  },
+  {
     id: "carotte",
     nom: "Carotte",
     icone: "🥕",
