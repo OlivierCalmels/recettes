@@ -19,6 +19,9 @@ Ajouter une entrée dans `data/legumes.js` ou `data/recettes.js` en suivant
 le modèle déjà présent. Une recette apparaît automatiquement sur la page des
 légumes listés dans son champ `legumes`.
 
+Chaque recette a un `type` (entrée, plat, dessert) et des `themes` : les listes `TYPES` et `THEMES`
+sont en haut de `data/recettes.js`. Le thème « 30 min max » se calcule tout seul.
+
 Une nouvelle photo se met dans `images/` **et** dans la liste `FICHIERS`, en haut de `sw.js` :
 sans cela, elle manquerait hors ligne.
 
@@ -41,7 +44,8 @@ Le site fonctionne aussi en ouvrant simplement `index.html` dans un navigateur.
 Tout l'état de la vue est dans l'adresse, donc le bouton retour et les liens partagés
 redonnent exactement la même vue :
 
-- `#/?q=tarte` : accueil avec la recherche remplie
+- `#/cuissons` : temps de cuisson par légume
+- `#/recettes?type=plat&theme=four&q=tarte` : recettes filtrées par type, thème et recherche
 - `#/legume/carotte/vapeur` : un légume avec le mode de cuisson choisi
 - `#/recette/houmous-maison/qr` : une recette avec la fenêtre QR code ouverte
 - `#/recette/<id>?pers=4` : une recette à `portions` avec le nombre de personnes choisi

@@ -72,7 +72,23 @@ h3 { font-size: 1rem; margin: 1.1rem 0 .35rem; color: var(--accent); }
   border: 1px solid var(--line); background: var(--card); color: var(--text);
   padding: .5rem .3rem; border-radius: 12px; font-size: .85rem; line-height: 1.25; cursor: pointer;
 }
-.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tab[aria-selected="true"], .tab[aria-pressed="true"], .theme[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--pr-accent-encre); }
+.nb { opacity: .7; font-variant-numeric: tabular-nums; }
+
+/* Accueil : deux grands boutons */
+.choix { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-top: 1rem; }
+.choix .card { text-align: center; padding: 2rem .75rem; }
+.choix .icone { font-size: 3rem; line-height: 1.2; }
+.choix strong { font-size: 1.1rem; }
+
+/* Recettes : raccourcis par thème */
+.themes { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
+.theme {
+  border: 1px solid var(--line); background: var(--accent-soft); color: var(--text);
+  min-height: 40px; padding: .4rem .75rem; border-radius: 999px; font-size: .85rem; cursor: pointer;
+}
+.search + .grid { margin-top: 1rem; }
+.themes + .list { margin-top: 1rem; }
 
 .depart { background: var(--accent-soft); border-radius: 10px; padding: .6rem .8rem; font-size: .92rem; }
 
@@ -153,5 +169,5 @@ ol li, ul.plain li { margin-bottom: .35rem; }
   .times li { padding: 1.5mm 0; }
   .card { break-inside: avoid; }
   .tabs { display: block; }
-  .tab[aria-selected="true"] { display: inline-block !important; }
+  .tab[aria-selected="true"], .tab[aria-pressed="true"], .theme[aria-pressed="true"] { display: inline-block !important; }
 }

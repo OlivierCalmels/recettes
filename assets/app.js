@@ -3,6 +3,8 @@
   const LEGUMES = window.LEGUMES || [];
   const RECETTES = window.RECETTES || [];
   const MODES = window.MODES || {};
+  const TYPES = window.TYPES || {};
+  const THEMES = window.THEMES || {};
 
   const esc = (s) =>
     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -14,32 +16,109 @@
   const ecrire = (k, v) => { try { localStorage.setItem(`recettes-${k}`, JSON.stringify(v)); } catch (e) {} };
 
   // ---------- Pages ----------
-  function accueil(params) {
+  function accueil() {
+    const nb = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
     app.innerHTML = `
-      <input class="search" id="q" type="search" placeholder="Chercher un légume ou une recette…" autocomplete="off">
-      <h2>Temps de cuisson par légume</h2>
-      <div class="grid" id="legumes"></div>
-      <h2>Recettes</h2>
-      <div class="list" id="recettes"></div>`;
+      <h1>Que veux-tu faire ?</h1>
+      <nav class="choix" aria-label="Rubriques">
+        <a class="card" href="#/cuissons"><span class="icone">⏱️</span><strong>Temps de cuisson</strong><span class="muted">${nb(LEGUMES.length, "légume")}</span></a>
+        <a class="card" href="#/recettes"><span class="icone">📖</span><strong>Recettes</strong><span class="muted">${nb(RECETTES.length, "recette")}</span></a>
+      </nav>`;
+  }
+
+  function pageCuissons(params) {
+    app.innerHTML = `
+      <a class="back" href="#/">← Accueil</a>
+      <h1>Temps de cuisson</h1>
+      <input class="search" id="q" type="search" placeholder="Chercher un légume…" aria-label="Chercher un légume" autocomplete="off">
+      <div class="grid" id="legumes"></div>`;
     const q = document.getElementById("q");
     q.value = params.get("q") || "";
     const draw = () => {
       const f = norm(q.value.trim());
-      const ls = LEGUMES.filter((l) => norm(l.nom).includes(f));
-      const rs = RECETTES.filter((r) => norm(r.titre).includes(f));
       document.getElementById("legumes").innerHTML =
-        ls.map((l) => `<a class="card" href="#/legume/${l.id}"><span class="icone">${l.icone || "🥬"}</span><strong>${esc(l.nom)}</strong></a>`).join("") ||
+        LEGUMES.filter((l) => norm(l.nom).includes(f)).map((l) => `<a class="card" href="#/legume/${l.id}"><span class="icone">${l.icone || "🥬"}</span><strong>${esc(l.nom)}</strong></a>`).join("") ||
         `<p class="muted">Aucun légume trouvé.</p>`;
-      document.getElementById("recettes").innerHTML =
-        rs.map(carteRecette).join("") ||
-        `<p class="muted">${RECETTES.length ? "Aucune recette trouvée." : "Pas encore de recette."}</p>`;
     };
     q.addEventListener("input", () => {
       draw();
       const v = q.value.trim();
-      remplacerUrl(v ? `#/?q=${encodeURIComponent(v)}` : "#/");
+      remplacerUrl(v ? `#/cuissons?q=${encodeURIComponent(v)}` : "#/cuissons");
     });
     draw();
+  }
+
+  const aTheme = (r, t) => {
+    if (t !== "rapide") return (r.themes || []).includes(t);
+    const total = (r.preparation || 0) + (r.cuisson || 0);
+    return total > 0 && total <= 30;
+  };
+
+  function pageRecettes(params) {
+    let type = TYPES[params.get("type")] ? params.get("type") : "";
+    let theme = THEMES[params.get("theme")] ? params.get("theme") : "";
+    app.innerHTML = `
+      <a class="back" href="#/">← Accueil</a>
+      <h1>Recettes</h1>
+      <input class="search" id="q" type="search" placeholder="Chercher une recette…" aria-label="Chercher une recette" autocomplete="off">
+      <div class="tabs" id="types" role="group" aria-label="Type de plat"></div>
+      <div class="themes" id="themes" role="group" aria-label="Thèmes"></div>
+      <div class="list" id="recettes"></div>`;
+    const q = document.getElementById("q");
+    q.value = params.get("q") || "";
+    const bouton = (classe, attr, cle, actif, texte, n) =>
+      `<button class="${classe}" type="button" ${attr}="${cle}" aria-pressed="${actif}">${texte} <span class="nb">${n}</span></button>`;
+
+    const draw = () => {
+      const f = norm(q.value.trim());
+      const trouvees = RECETTES.filter((r) => norm(r.titre).includes(f));
+      const duType = trouvees.filter((r) => !type || r.type === type);
+      const liste = duType.filter((r) => !theme || aTheme(r, theme));
+      document.getElementById("types").innerHTML =
+        bouton("tab", "data-type", "", !type, "Toutes", trouvees.length) +
+        Object.entries(TYPES).map(([k, t]) => bouton("tab", "data-type", k, type === k, `${t.icone} ${esc(t.nom)}`, trouvees.filter((r) => r.type === k).length)).join("");
+      document.getElementById("themes").innerHTML = Object.entries(THEMES)
+        .map(([k, t]) => [k, t, duType.filter((r) => aTheme(r, k)).length])
+        .filter(([k, , n]) => n || k === theme)
+        .map(([k, t, n]) => bouton("theme", "data-theme", k, theme === k, `${t.icone} ${esc(t.nom)}`, n)).join("");
+      // Sans type choisi, une partie par type ; une recette sans type connu va dans « Autres ».
+      const groupes = type ? [[null, liste]] : [
+        ...Object.entries(TYPES).map(([k, t]) => [t.nom, liste.filter((r) => r.type === k)]),
+        ["Autres", liste.filter((r) => !TYPES[r.type])],
+      ];
+      document.getElementById("recettes").innerHTML =
+        groupes.filter(([, rs]) => rs.length).map(([nom, rs]) => (nom ? `<h2>${esc(nom)}</h2>` : "") + rs.map(carteRecette).join("")).join("") ||
+        `<p class="muted">${type && !f && !theme ? esc(TYPES[type].vide) : "Aucune recette trouvée."}</p>`;
+    };
+    const maj = () => {
+      const p = new URLSearchParams();
+      if (type) p.set("type", type);
+      if (theme) p.set("theme", theme);
+      if (q.value.trim()) p.set("q", q.value.trim());
+      draw();
+      remplacerUrl("#/recettes" + (String(p) ? `?${p}` : ""));
+      listeRecettes = courant;
+    };
+    q.addEventListener("input", maj);
+    app.querySelector("#types").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button");
+      if (!b) return;
+      type = b.dataset.type;
+      // Un thème absent du nouveau type est retiré, pour ne pas ouvrir une liste vide.
+      if (theme && !RECETTES.some((r) => (!type || r.type === type) && aTheme(r, theme))) theme = "";
+      maj();
+      app.querySelector(`[data-type="${type}"]`).focus({ preventScroll: true });
+    });
+    app.querySelector("#themes").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button");
+      if (!b) return;
+      const choisi = b.dataset.theme;
+      theme = theme === choisi ? "" : choisi;
+      maj();
+      app.querySelector(`[data-theme="${choisi}"]`)?.focus({ preventScroll: true });
+    });
+    draw();
+    listeRecettes = courant;
   }
 
   function carteRecette(r) {
@@ -56,7 +135,7 @@
     const liees = RECETTES.filter((r) => (r.legumes || []).includes(l.id));
 
     app.innerHTML = `
-      <a class="back" href="#/">← Accueil</a>
+      <a class="back" href="#/cuissons">← Temps de cuisson</a>
       <h1>${l.icone || ""} ${esc(l.nom)}</h1>
       ${l.saison ? `<p class="muted">Saison : ${esc(l.saison)}</p>` : ""}
       ${l.preparation ? `<p>${esc(l.preparation)}</p>` : ""}
@@ -112,7 +191,7 @@
     const suite = pers === r.personnes ? "" : `?pers=${pers}`;
     const infos = [pers && `${pers} pers.`, r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
     app.innerHTML = `
-      <a class="back" href="#/">← Accueil</a>
+      <a class="back" href="${esc(listeRecettes)}">← Recettes</a>
       <h1>${esc(r.titre)}</h1>
       <p class="muted">${esc(infos)}</p>
       ${r.photo ? `<img class="photo" src="${esc(r.photo)}" alt="${esc(r.titre)}">` : ""}
@@ -204,11 +283,13 @@
   // La page courante est gardée en mémoire : la navigation marche même là où
   // l'adresse ne peut pas changer (aperçu intégré, cadre protégé).
   // Tout l'état de la vue est dans l'adresse :
-  //   #/?q=tomate                  recherche sur l'accueil
+  //   #/cuissons?q=chou            temps de cuisson, avec recherche
+  //   #/recettes?type=plat&theme=four&q=tarte   recettes filtrées
   //   #/legume/carotte/vapeur      légume + mode de cuisson
   //   #/recette/houmous-maison/qr  recette avec la fenêtre QR code ouverte
   //   #/recette/<id>?pers=4        recette à portions, nombre de personnes choisi
   let courant = "#/";
+  let listeRecettes = "#/recettes"; // dernière liste vue, filtres compris : le lien « ← Recettes » y ramène
   let qrOuvertIci = false; // QR ouvert par le bouton (et non par un lien partagé)
   // Sans vue dans l'adresse (icône de l'écran d'accueil), on rouvre la dernière, là où elle en était.
   const derniere = lire("vue");
@@ -225,13 +306,20 @@
 
   function afficher(h) {
     courant = h || "#/";
+    // Ancienne adresse de recherche sur l'accueil : elle ouvre la même recherche dans les recettes.
+    if (/^#\/\?q=/.test(courant)) {
+      courant = courant.replace("#/", "#/recettes");
+      try { history.replaceState(null, "", courant); } catch (e) {}
+    }
     const dlg = document.getElementById("partage");
     if (dlg && dlg.open && !/\/qr$/.test(chemin(courant))) dlg.close();
     const [, type, id, extra] = chemin(courant).split("/");
     const params = new URLSearchParams(courant.split("?")[1] || "");
     if (type === "legume") pageLegume(decodeURIComponent(id || ""), extra);
     else if (type === "recette") pageRecette(decodeURIComponent(id || ""), extra, params);
-    else accueil(params);
+    else if (type === "cuissons") pageCuissons(params);
+    else if (type === "recettes") pageRecettes(params);
+    else accueil();
     retenirVue();
   }
 

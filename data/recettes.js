@@ -2,6 +2,8 @@
 // {
 //   id: "carottes-vichy",            // identifiant unique, sans espace ni accent
 //   titre: "Carottes Vichy",
+//   type: "plat",                    // "entree", "plat" ou "dessert" (liste TYPES ci-dessous)
+//   themes: ["four"],                // facultatif, clés de THEMES ci-dessous ; « rapide » se calcule tout seul
 //   legumes: ["carotte"],            // ids des légumes concernés (lien depuis leur page)
 //   personnes: 4,
 //   portions: [4, 8],                // facultatif, sélecteur de personnes ; écrire alors les quantités pour `personnes`, entre accolades : "{600} g de carottes", "{2|gousse|gousses} d'ail"
@@ -15,10 +17,30 @@
 //   photo: "images/mon-plat.jpg",  // facultatif, photo dans le dossier images/
 //   photos: [{ src: "images/etape.jpg", legende: "…" }]  // facultatif, photos en plus, en bas de la recette
 // }
+// Classement de la page Recettes, dans l'ordre d'affichage.
+window.TYPES = {
+  entree: { nom: "Entrées et apéros", icone: "🥗", vide: "Pas encore d'entrée." },
+  plat: { nom: "Plats", icone: "🍽️", vide: "Pas encore de plat." },
+  dessert: { nom: "Desserts", icone: "🍰", vide: "Pas encore de dessert." },
+};
+// Boutons raccourcis. Un thème sans recette ne s'affiche pas.
+window.THEMES = {
+  rapide: { nom: "30 min max", icone: "⚡" }, // préparation + cuisson, calculé
+  "sans-viande": { nom: "Sans viande", icone: "🌿" },
+  volaille: { nom: "Volaille", icone: "🍗" },
+  feculents: { nom: "Pâtes, riz, blé", icone: "🍝" },
+  four: { nom: "Au four", icone: "🔥" },
+  cocotte: { nom: "Cocotte-minute", icone: "♨️" },
+  friteuse: { nom: "Friteuse", icone: "🍟" },
+  "sans-cuisson": { nom: "Sans cuisson", icone: "🥣" },
+};
+
 window.RECETTES = [
   {
     id: "houmous-maison",
     titre: "Houmous maison",
+    type: "entree",
+    themes: ["sans-viande", "sans-cuisson"],
     legumes: [],
     personnes: 4,
     preparation: 10,
@@ -45,6 +67,8 @@ window.RECETTES = [
   {
     id: "rillettes-maquereau-tomate-basilic",
     titre: "Rillettes de maquereau, tomate et basilic",
+    type: "entree",
+    themes: ["sans-viande", "sans-cuisson"],
     legumes: [],
     personnes: 4,
     preparation: 5,
@@ -66,6 +90,8 @@ window.RECETTES = [
   {
     id: "tarte-ricotta-courgette",
     titre: "Tarte salée ricotta courgette",
+    type: "plat",
+    themes: ["sans-viande", "four"],
     photo: "images/tarte-aux-courgettes.jpg",
     legumes: ["courgette", "carotte"],
     personnes: 4,
@@ -96,6 +122,8 @@ window.RECETTES = [
   {
     id: "chips-maison-friteuse",
     titre: "Chips maison à la friteuse",
+    type: "entree",
+    themes: ["sans-viande", "friteuse"],
     photo: "images/chips-maison.jpg",
     photos: [
       { src: "images/chips-maison-egouttage.jpg", legende: "Les tranches rincées, égouttées dans la passoire : c'est comme ça qu'elles ont donné les chips les plus croustillantes." },
@@ -125,6 +153,8 @@ window.RECETTES = [
   {
     id: "jarret-demi-sel-chou-poireaux-cocotte",
     titre: "Jarret de porc demi-sel, chou et poireaux à la cocotte-minute",
+    type: "plat",
+    themes: ["cocotte"],
     photo: "images/jarret-cocotte.jpg",
     photos: [
       { src: "images/jarret-legumes-prepares.jpg", legende: "Les légumes prêts : blancs et vert de poireaux émincés, carottes épluchées, chou en dessous." },
@@ -161,6 +191,8 @@ window.RECETTES = [
   {
     id: "filets-poulet-panes-friteuse",
     titre: "Filets de poulet panés croustillants à la friteuse",
+    type: "plat",
+    themes: ["volaille", "friteuse"],
     legumes: [],
     personnes: 4,
     preparation: 25,
@@ -190,6 +222,8 @@ window.RECETTES = [
   {
     id: "choucroute-fermentee-maison",
     titre: "Choucroute fermentée maison",
+    type: "plat",
+    themes: ["sans-cuisson"],
     legumes: [],
     personnes: 6,
     preparation: 60,
@@ -217,6 +251,8 @@ window.RECETTES = [
   {
     id: "tomates-farcies",
     titre: "Tomates farcies au four",
+    type: "plat",
+    themes: ["four", "feculents"],
     legumes: [],
     personnes: 4,
     preparation: 25,
@@ -249,6 +285,8 @@ window.RECETTES = [
   {
     id: "aubergines-parmigiana",
     titre: "Aubergines à la parmigiana",
+    type: "plat",
+    themes: ["sans-viande", "four"],
     photo: "images/aubergines-parmigiana.jpg",
     legumes: [],
     personnes: 4,
@@ -279,6 +317,8 @@ window.RECETTES = [
   {
     id: "saucisses-boulettes-ble-tomate",
     titre: "Boulettes de chair à saucisse et blé à la tomate",
+    type: "plat",
+    themes: ["feculents"],
     photo: "images/saucisses-boulettes-ble-tomate.jpg",
     legumes: [],
     personnes: 4,
@@ -308,6 +348,8 @@ window.RECETTES = [
   {
     id: "nouilles-sautees-poulet-poivrons",
     titre: "Nouilles sautées au poulet et poivron",
+    type: "plat",
+    themes: ["volaille", "feculents"],
     photo: "images/nouilles-sautees-poulet-poivrons.jpg",
     legumes: [],
     personnes: 4,
@@ -334,6 +376,8 @@ window.RECETTES = [
   {
     id: "escalope-veau-normande-riz",
     titre: "Escalopes de veau à la normande et riz",
+    type: "plat",
+    themes: ["feculents"],
     photo: "images/escalope-veau-normande-riz.jpg",
     legumes: [],
     personnes: 4,
@@ -361,6 +405,8 @@ window.RECETTES = [
   {
     id: "saucisses-lentilles",
     titre: "Saucisses aux lentilles",
+    type: "plat",
+    themes: [],
     photo: "images/saucisses-lentilles.jpg",
     legumes: ["carotte"],
     personnes: 4,
@@ -388,6 +434,8 @@ window.RECETTES = [
   {
     id: "mille-feuilles-pommes-de-terre-forestiere",
     titre: "Mille-feuilles de pommes de terre à la forestière, accompagnés de leurs carottes rôties au miel",
+    type: "plat",
+    themes: ["sans-viande", "four"],
     legumes: ["pomme-de-terre", "carotte"],
     personnes: 8,
     portions: [4, 8],
@@ -443,6 +491,8 @@ window.RECETTES = [
   {
     id: "orzotto-lardons-potimarron",
     titre: "Orzotto, lardons et potimarron",
+    type: "plat",
+    themes: ["feculents"],
     photo: "images/orzotto-lardons-potimarron.jpg",
     legumes: [],
     personnes: 4,
