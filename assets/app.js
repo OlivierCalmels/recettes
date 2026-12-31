@@ -323,6 +323,18 @@
     retenirVue();
   }
 
+  // Titre de l'onglet, à poser après le changement d'adresse pour que l'historique garde les bons noms.
+  function titrer() {
+    const [, type, id] = chemin(courant).split("/");
+    const cle = decodeURIComponent(id || "");
+    const nom = {
+      recette: () => (RECETTES.find((r) => r.id === cle) || {}).titre || "Page introuvable",
+      legume: () => (LEGUMES.find((l) => l.id === cle) || {}).nom || "Page introuvable",
+      cuissons: () => "Temps de cuisson",
+    }[type];
+    document.title = nom ? `${nom()} · Mes recettes` : "Mes recettes";
+  }
+
   function retenirVue() { ecrire("vue", { h: courant, y: Math.round(scrollY) }); }
   window.addEventListener("pagehide", retenirVue);
   document.addEventListener("visibilitychange", () => { if (document.hidden) retenirVue(); });
@@ -341,6 +353,7 @@
       if (remplacer) history.replaceState(null, "", h);
       else history.pushState(null, "", h);
     } catch (e) {}
+    titrer();
     if (!memePage) window.scrollTo(0, 0);
   }
 
@@ -353,9 +366,10 @@
   });
   window.addEventListener("popstate", () => {
     qrOuvertIci = false;
-    try { afficher(location.hash || "#/"); } catch (e) {}
+    try { afficher(location.hash || "#/"); titrer(); } catch (e) {}
   });
   afficher(courant);
+  titrer();
   if (derniere?.h === courant && derniere.y) scrollTo(0, derniere.y);
 
   // ---------- Minuteur ----------
