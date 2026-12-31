@@ -523,4 +523,33 @@ window.RECETTES = [
     notes:
       "25 minutes au total. Variantes : du butternut à la place du potimarron, mais il faut alors l'éplucher ; pour plus de goût, déglacer avec 100 ml de vin blanc.",
   },
+  {
+    id: "quiche-lorraine",
+    titre: "Quiche lorraine",
+    type: "plat",
+    themes: ["four"],
+    legumes: [],
+    personnes: 6,
+    preparation: 15,
+    cuisson: 45,
+    ingredients: [
+      "1 pâte brisée toute prête",
+      "200 g de lardons (fumés ou nature)",
+      "4 œufs",
+      "2 briques de crème liquide entière (2 × 20 cl)",
+      "100 g d'emmental râpé",
+      "Poivre et 1 pincée de noix de muscade (facultatif)",
+    ],
+    etapes: [
+      "Sortir la pâte du réfrigérateur 10 minutes avant. Préchauffer le four à 180 °C.",
+      "Étaler la pâte dans un moule à tarte de 26 à 28 cm avec son papier cuisson et piquer le fond à la fourchette. L'enfourner 10 minutes à vide, pour qu'elle reste croustillante sous la garniture.",
+      "Pendant ce temps, faire dorer les lardons 5 minutes à la poêle, sans matière grasse, puis les égoutter sur du papier absorbant.",
+      "Dans un saladier, battre les 4 œufs avec les 40 cl de crème. Poivrer et ajouter la muscade. Ne pas saler : les lardons et le fromage suffisent.",
+      "Répartir les lardons sur la pâte, puis la moitié de l'emmental. Verser l'appareil et parsemer du reste d'emmental.",
+      "Enfourner 30 à 35 minutes à 180 °C, jusqu'à ce que la quiche soit bien dorée et prise au centre.",
+      "Laisser reposer 5 à 10 minutes avant de couper : elle se tient mieux. Servir avec une salade verte.",
+    ],
+    notes:
+      "La quiche lorraine traditionnelle se fait sans fromage : l'emmental est la version familiale, plus gratinée. Si le dessus dore trop vite, le couvrir d'une feuille d'aluminium.",
+  },
 ];
