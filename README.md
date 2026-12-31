@@ -25,6 +25,12 @@ sont en haut de `data/recettes.js`. Le thème « 30 min max » se calcule tout s
 Une nouvelle photo se met dans `images/` **et** dans la liste `FICHIERS`, en haut de `sw.js` :
 sans cela, elle manquerait hors ligne.
 
+## Onglets
+
+Le bouton « ＋ » d'une recette (dans la liste, ou « Ouvrir une autre recette » dans la recette)
+l'ouvre dans un onglet. Dès qu'il y a un onglet, la barre d'onglets remplace l'en-tête, tout en haut,
+et chaque recette ouverte s'y ajoute. Onglets et position de lecture sont gardés sur l'appareil.
+
 ## Paramètres et hors ligne
 
 Le bouton en haut à droite donne la date de mise à jour, le mode hors ligne, la place utilisée,

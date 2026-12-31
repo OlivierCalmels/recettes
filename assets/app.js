@@ -15,6 +15,87 @@
   const lire = (k) => { try { return JSON.parse(localStorage.getItem(`recettes-${k}`)); } catch (e) { return null; } };
   const ecrire = (k, v) => { try { localStorage.setItem(`recettes-${k}`, JSON.stringify(v)); } catch (e) {} };
 
+  // ---------- Onglets ----------
+  // Recettes ouvertes côte à côte : { id, h: adresse (nombre de personnes compris), y: position de lecture }.
+  // Dès qu'il y en a une, la barre d'onglets remplace l'en-tête et toute recette ouverte y prend place.
+  const barre = document.getElementById("onglets");
+  const recetteDe = (id) => RECETTES.find((r) => r.id === id);
+  const ongletDe = (id) => onglets.find((o) => o.id === id);
+  let onglets = lire("onglets");
+  onglets = Array.isArray(onglets) ? onglets.filter((o) => o && recetteDe(o.id) && /^#\/recette\//.test(o.h)) : [];
+
+  function idCourant() {
+    const [, type, id] = chemin(courant).split("/");
+    return type === "recette" ? decodeURIComponent(id || "") : "";
+  }
+  function ouvrirOnglet(id, h, y) {
+    const o = ongletDe(id);
+    if (o) o.h = h;
+    else onglets.push({ id, h, y: y || 0 });
+    dessinerOnglets();
+  }
+  function fermerOnglet(id) {
+    const i = onglets.findIndex((o) => o.id === id);
+    if (i < 0) return;
+    onglets.splice(i, 1);
+    dessinerOnglets();
+    if (id === idCourant()) aller((onglets[i] || onglets[i - 1] || { h: listeRecettes }).h, true);
+  }
+  // Retient où en est la lecture, pour y revenir en changeant d'onglet.
+  function noterPosition() {
+    const o = ongletDe(idCourant());
+    if (!o) return;
+    o.y = Math.round(scrollY);
+    ecrire("onglets", onglets);
+  }
+  function dessinerOnglets() {
+    ecrire("onglets", onglets);
+    const actif = idCourant();
+    const defile = barre.querySelector(".onglets-liste")?.scrollLeft || 0;
+    const focus = barre.contains(document.activeElement);
+    document.body.classList.toggle("multi", onglets.length > 0);
+    barre.hidden = !onglets.length;
+    barre.innerHTML = `
+      <div class="onglets-liste">${onglets.map((o) => {
+        const titre = esc(recetteDe(o.id).titre);
+        return `<div class="onglet${o.id === actif ? " actif" : ""}">
+          <a href="${esc(o.h)}" title="${titre}"${o.id === actif ? ' aria-current="page"' : ""}><span>${titre}</span></a>
+          <button type="button" data-fermer="${esc(o.id)}" aria-label="Fermer ${titre}">×</button>
+        </div>`;
+      }).join("")}</div>
+      <a class="onglet-plus" href="${esc(listeRecettes)}" aria-label="Ouvrir une autre recette" title="Ouvrir une autre recette">＋</a>`;
+    const liste = barre.querySelector(".onglets-liste");
+    liste.scrollLeft = defile;
+    const el = liste.querySelector(".actif");
+    if (el) {
+      const l = liste.getBoundingClientRect(), e = el.getBoundingClientRect();
+      if (e.left < l.left) liste.scrollLeft += e.left - l.left;
+      else if (e.right > l.right) liste.scrollLeft += e.right - l.right;
+      if (focus) el.querySelector("a").focus({ preventScroll: true });
+    }
+  }
+  barre.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-fermer]");
+    if (b) fermerOnglet(b.dataset.fermer);
+    if (b) majBoutonsOnglet();
+  });
+  // Dans la liste des recettes : bouton ＋ (ouvrir en onglet sans quitter la liste) ou ✓ (déjà ouverte).
+  function majBoutonsOnglet() {
+    app.querySelectorAll("[data-onglet]").forEach((b) => {
+      const ouvert = !!ongletDe(b.dataset.onglet);
+      b.textContent = ouvert ? "✓" : "＋";
+      b.setAttribute("aria-pressed", ouvert);
+    });
+  }
+  app.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-onglet]");
+    if (!b) return;
+    const id = b.dataset.onglet;
+    if (ongletDe(id)) fermerOnglet(id);
+    else ouvrirOnglet(id, `#/recette/${encodeURIComponent(id)}`);
+    majBoutonsOnglet();
+  });
+
   // ---------- Pages ----------
   function accueil() {
     const nb = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
@@ -89,6 +170,7 @@
       document.getElementById("recettes").innerHTML =
         groupes.filter(([, rs]) => rs.length).map(([nom, rs]) => (nom ? `<h2>${esc(nom)}</h2>` : "") + rs.map(carteRecette).join("")).join("") ||
         `<p class="muted">${type && !f && !theme ? esc(TYPES[type].vide) : "Aucune recette trouvée."}</p>`;
+      majBoutonsOnglet();
     };
     const maj = () => {
       const p = new URLSearchParams();
@@ -124,7 +206,8 @@
   function carteRecette(r) {
     const t = [r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
     const img = r.photo ? `<img class="vignette" src="${esc(r.photo)}" alt="" loading="lazy">` : "";
-    return `<a class="card${r.photo ? " avec-photo" : ""}" href="#/recette/${r.id}">${img}<span><strong>${esc(r.titre)}</strong><span class="muted">${esc(t)}</span></span></a>`;
+    return `<div class="ligne"><a class="card${r.photo ? " avec-photo" : ""}" href="#/recette/${r.id}">${img}<span><strong>${esc(r.titre)}</strong><span class="muted">${esc(t)}</span></span></a>
+      <button class="en-onglet" type="button" data-onglet="${esc(r.id)}" aria-label="Ouvrir ${esc(r.titre)} dans un onglet" title="Ouvrir dans un onglet">＋</button></div>`;
   }
 
   function pageLegume(id, modeChoisi) {
@@ -190,12 +273,15 @@
     const facteur = r.personnes ? pers / r.personnes : 1;
     const suite = pers === r.personnes ? "" : `?pers=${pers}`;
     const infos = [pers && `${pers} pers.`, r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
+    const adresse = `#/recette/${encodeURIComponent(r.id)}${suite}`;
+    if (onglets.length) ouvrirOnglet(r.id, adresse);
     app.innerHTML = `
       <a class="back" href="${esc(listeRecettes)}">← Recettes</a>
       <h1>${esc(r.titre)}</h1>
       <p class="muted">${esc(infos)}</p>
       ${r.photo ? `<img class="photo" src="${esc(r.photo)}" alt="${esc(r.titre)}">` : ""}
       <div class="boutons-recette">
+        <button class="partager autre-recette" type="button" id="autre-recette">＋ Ouvrir une autre recette</button>
         <button class="partager" type="button" id="partager">▦ QR code / partager</button>
         <button class="partager" type="button" id="copier-lien">🔗 Copier le lien</button>
       </div>
@@ -215,6 +301,10 @@
         app.querySelector(`[data-pers="${n}"]`).focus({ preventScroll: true });
       })
     );
+    document.getElementById("autre-recette").addEventListener("click", () => {
+      ouvrirOnglet(r.id, adresse, Math.round(scrollY));
+      aller(listeRecettes);
+    });
     document.getElementById("partager").addEventListener("click", () => {
       qrOuvertIci = true;
       aller(`#/recette/${encodeURIComponent(r.id)}/qr${suite}`);
@@ -320,6 +410,8 @@
     else if (type === "cuissons") pageCuissons(params);
     else if (type === "recettes") pageRecettes(params);
     else accueil();
+    majBoutonsOnglet();
+    dessinerOnglets();
     retenirVue();
   }
 
@@ -336,8 +428,9 @@
   }
 
   function retenirVue() { ecrire("vue", { h: courant, y: Math.round(scrollY) }); }
-  window.addEventListener("pagehide", retenirVue);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) retenirVue(); });
+  const quitter = () => { retenirVue(); noterPosition(); };
+  window.addEventListener("pagehide", quitter);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) quitter(); });
 
   // Met à jour l'adresse sans redessiner (ex. frappe dans la recherche).
   function remplacerUrl(h) {
@@ -348,13 +441,17 @@
 
   function aller(h, remplacer) {
     const memePage = page(h) === page(courant);
+    noterPosition();
+    // Recette déjà en onglet : on la retrouve comme on l'avait laissée (personnes, position).
+    const o = !memePage && /^#\/recette\/[^/?]+$/.test(h) && ongletDe(decodeURIComponent(h.split("/")[2]));
+    if (o) h = o.h;
     afficher(h);
     try {
       if (remplacer) history.replaceState(null, "", h);
       else history.pushState(null, "", h);
     } catch (e) {}
     titrer();
-    if (!memePage) window.scrollTo(0, 0);
+    if (!memePage) window.scrollTo(0, ongletDe(idCourant())?.y || 0);
   }
 
   // Intercepte tous les liens internes (#/…) au lieu de laisser le navigateur naviguer.
@@ -362,10 +459,12 @@
     const a = ev.target.closest && ev.target.closest('a[href^="#/"]');
     if (!a) return;
     ev.preventDefault();
-    aller(a.getAttribute("href"));
+    // D'un onglet à l'autre, on remplace l'adresse : le bouton retour ramène à la liste, pas à chaque aller-retour.
+    aller(a.getAttribute("href"), !!a.closest(".onglet") && !!idCourant());
   });
   window.addEventListener("popstate", () => {
     qrOuvertIci = false;
+    noterPosition();
     try { afficher(location.hash || "#/"); titrer(); } catch (e) {}
   });
   afficher(courant);
