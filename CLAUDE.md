@@ -9,5 +9,7 @@
   - `outils/publier.sh` ne convient pas, car il vérifie la racine du dépôt. À la place : `git pull --rebase`, puis
     `npm ci && npm run build && git init -q dist && python3 CHEMIN/agents-skills/outils/verifier.py dist`, puis `git push`.
   - `outils/mettre-a-jour.py` se lance sur `public/`.
-- `public/iris-celebrations.js` est copié depuis Iris : corriger là-bas, puis recopier.
-- Le dépôt est public : n'y copier aucun composant d'Iris qui dépend de paquets privés.
+- Composants d'interface : `src/iris/` est une copie des paquets `site-*` d'Iris, et `public/iris-celebrations.js` celle de ses animations.
+  Ne jamais les modifier ici : corriger dans Iris, puis lancer `node scripts/copy-site.mjs CHEMIN/recettes/src/iris` depuis Iris.
+  Pour un nouvel élément réutilisable, l'ajouter d'abord dans Iris.
+- Le dépôt est public : n'y copier aucun composant d'Iris en dehors de `site-*` et `celebrations`.

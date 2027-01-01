@@ -2,10 +2,11 @@ import { Fragment, useState } from 'react';
 import { LEGUMES, MODES } from '../data/legumes';
 import { RECETTES, THEMES, TYPES } from '../data/recettes';
 import type { Ligne, Recette } from '../data/types';
-import { feter } from './iris';
-import { aller, fermerOnglet, ouvrirOnglet, ouvrirQr, remplacerUrl, useNavigation } from './navigation';
+import { feter } from './feter';
+import { SiteButton, SiteCard, SiteCardGrid, SiteCopyButton, SiteFilters, SiteSearch, SiteShareDialog } from './iris';
+import { aller, fermerOnglet, ouvrirOnglet, ouvrirQr, quitterQr, remplacerUrl, useNavigation } from './navigation';
 import { adresseRecette, aTheme, duree, enParties, norm, quantites, recetteDe } from './outils';
-import { BoutonCopier, lienRecette, Partage } from './Partage';
+import { qrSvg } from './qr';
 
 const joindre = (infos: (string | number | false | undefined)[]) => infos.filter(Boolean).join(' · ');
 const temps = (r: Recette) => [r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`];
@@ -15,25 +16,16 @@ export function Accueil() {
   return (
     <>
       <h1>Que veux-tu faire ?</h1>
-      <nav className="choix" aria-label="Rubriques">
-        <a className="card" href="#/cuissons"><span className="icone">⏱️</span><strong>Temps de cuisson</strong><span className="muted">{nb(LEGUMES.length, 'légume')}</span></a>
-        <a className="card" href="#/recettes"><span className="icone">📖</span><strong>Recettes</strong><span className="muted">{nb(RECETTES.length, 'recette')}</span></a>
-      </nav>
+      <SiteCardGrid aria-label="Rubriques" columns={2}>
+        <SiteCard layout="hero" href="#/cuissons" icon="⏱️" title="Temps de cuisson" subtitle={nb(LEGUMES.length, 'légume')} />
+        <SiteCard layout="hero" href="#/recettes" icon="📖" title="Recettes" subtitle={nb(RECETTES.length, 'recette')} />
+      </SiteCardGrid>
     </>
   );
 }
 
 export function Introuvable() {
   return <><a className="back" href="#/">← Accueil</a><p>Page introuvable.</p></>;
-}
-
-function Recherche({ texte, valeur, changer }: { texte: string; valeur: string; changer: (v: string) => void }) {
-  return (
-    <input
-      className="search" type="search" placeholder={`${texte}…`} aria-label={texte} autoComplete="off"
-      value={valeur} onChange={(e) => changer(e.target.value)}
-    />
-  );
 }
 
 export function PageCuissons({ params }: { params: URLSearchParams }) {
@@ -43,25 +35,19 @@ export function PageCuissons({ params }: { params: URLSearchParams }) {
     <>
       <a className="back" href="#/">← Accueil</a>
       <h1>Temps de cuisson</h1>
-      <Recherche
-        texte="Chercher un légume" valeur={q}
-        changer={(v) => {
+      <SiteSearch
+        label="Chercher un légume" value={q}
+        onValueChange={(v) => {
           setQ(v);
           remplacerUrl(v.trim() ? `#/cuissons?q=${encodeURIComponent(v.trim())}` : '#/cuissons');
         }}
       />
-      <div className="grid">
-        {trouves.map((l) => (
-          <a key={l.id} className="card" href={`#/legume/${l.id}`}><span className="icone">{l.icone ?? '🥬'}</span><strong>{l.nom}</strong></a>
-        ))}
+      <SiteCardGrid>
+        {trouves.map((l) => <SiteCard key={l.id} layout="tile" href={`#/legume/${l.id}`} icon={l.icone ?? '🥬'} title={l.nom} />)}
         {!trouves.length && <p className="muted">Aucun légume trouvé.</p>}
-      </div>
+      </SiteCardGrid>
     </>
   );
-}
-
-function Filtre({ classe, actif, nb, onClick, children }: { classe: string; actif: boolean; nb: number; onClick: () => void; children: React.ReactNode }) {
-  return <button className={classe} type="button" aria-pressed={actif} onClick={onClick}>{children} <span className="nb">{nb}</span></button>;
 }
 
 export function PageRecettes({ params }: { params: URLSearchParams }) {
@@ -92,8 +78,8 @@ export function PageRecettes({ params }: { params: URLSearchParams }) {
   const duType = trouvees.filter((r) => !type || r.type === type);
   const liste = duType.filter((r) => !theme || aTheme(r, theme));
   const themes = Object.entries(THEMES)
-    .map(([k, t]) => ({ k, t, nb: duType.filter((r) => aTheme(r, k)).length }))
-    .filter(({ k, nb }) => nb || k === theme);
+    .map(([k, t]) => ({ value: k, label: `${t.icone} ${t.nom}`, count: duType.filter((r) => aTheme(r, k)).length }))
+    .filter(({ value, count }) => count || value === theme);
   // Sans type choisi, une partie par type ; une recette sans type connu va dans « Autres ».
   const groupes: [string, Recette[]][] = type ? [['', liste]] : [
     ...Object.entries(TYPES).map(([k, t]): [string, Recette[]] => [t.nom, liste.filter((r) => r.type === k)]),
@@ -104,18 +90,15 @@ export function PageRecettes({ params }: { params: URLSearchParams }) {
     <>
       <a className="back" href="#/">← Accueil</a>
       <h1>Recettes</h1>
-      <Recherche texte="Chercher une recette" valeur={q} changer={(v) => filtrer({ q: v })} />
-      <div className="tabs" role="group" aria-label="Type de plat">
-        <Filtre classe="tab" actif={!type} nb={trouvees.length} onClick={() => choisirType('')}>Toutes</Filtre>
-        {Object.entries(TYPES).map(([k, t]) => (
-          <Filtre key={k} classe="tab" actif={type === k} nb={trouvees.filter((r) => r.type === k).length} onClick={() => choisirType(k)}>{t.icone} {t.nom}</Filtre>
-        ))}
-      </div>
-      <div className="themes" role="group" aria-label="Thèmes">
-        {themes.map(({ k, t, nb }) => (
-          <Filtre key={k} classe="theme" actif={theme === k} nb={nb} onClick={() => filtrer({ theme: theme === k ? '' : k })}>{t.icone} {t.nom}</Filtre>
-        ))}
-      </div>
+      <SiteSearch label="Chercher une recette" value={q} onValueChange={(v) => filtrer({ q: v })} />
+      <SiteFilters
+        aria-label="Type de plat" value={type} onValueChange={choisirType}
+        options={[
+          { value: '', label: 'Toutes', count: trouvees.length },
+          ...Object.entries(TYPES).map(([k, t]) => ({ value: k, label: `${t.icone} ${t.nom}`, count: trouvees.filter((r) => r.type === k).length })),
+        ]}
+      />
+      <SiteFilters aria-label="Thèmes" variant="pills" clearable value={theme} onValueChange={(t) => filtrer({ theme: t })} options={themes} />
       <div className="list">
         {groupes.filter(([, rs]) => rs.length).map(([nom, rs]) => (
           <Fragment key={nom}>
@@ -132,19 +115,18 @@ export function PageRecettes({ params }: { params: URLSearchParams }) {
 function CarteRecette({ recette: r }: { recette: Recette }) {
   const ouvert = useNavigation().onglets.some((o) => o.id === r.id);
   return (
-    <div className="ligne">
-      <a className={`card${r.photo ? ' avec-photo' : ''}`} href={adresseRecette(r.id)}>
-        {r.photo && <img className="vignette" src={r.photo} alt="" loading="lazy" />}
-        <span><strong>{r.titre}</strong><span className="muted">{joindre(temps(r))}</span></span>
-      </a>
-      <button
-        className="en-onglet" type="button" aria-pressed={ouvert}
-        aria-label={`Ouvrir ${r.titre} dans un onglet`} title="Ouvrir dans un onglet"
-        onClick={() => (ouvert ? fermerOnglet(r.id) : ouvrirOnglet(r.id))}
-      >
-        {ouvert ? '✓' : '＋'}
-      </button>
-    </div>
+    <SiteCard
+      href={adresseRecette(r.id)} image={r.photo} title={r.titre} subtitle={joindre(temps(r))}
+      action={(
+        <button
+          className="en-onglet" type="button" aria-pressed={ouvert}
+          aria-label={`Ouvrir ${r.titre} dans un onglet`} title="Ouvrir dans un onglet"
+          onClick={() => (ouvert ? fermerOnglet(r.id) : ouvrirOnglet(r.id))}
+        >
+          {ouvert ? '✓' : '＋'}
+        </button>
+      )}
+    />
   );
 }
 
@@ -160,17 +142,16 @@ export function PageLegume({ id, modeChoisi, lancer }: { id: string; modeChoisi:
       <h1>{l.icone} {l.nom}</h1>
       {l.saison && <p className="muted">Saison : {l.saison}</p>}
       {l.preparation && <p>{l.preparation}</p>}
-      <div className="tabs" role="tablist">
-        {modes.map((m) => (
-          <button key={m} type="button" className="tab" role="tab" aria-selected={m === mode} onClick={() => aller(`#/legume/${l.id}/${m}`, true)}>{MODES[m].icone} {MODES[m].nom}</button>
-        ))}
-      </div>
+      <SiteFilters
+        aria-label="Mode de cuisson" value={mode} onValueChange={(m) => aller(`#/legume/${l.id}/${m}`, true)}
+        options={modes.map((m) => ({ value: m, label: `${MODES[m].icone} ${MODES[m].nom}` }))}
+      />
       <p className="depart">{l.departs?.[mode] ?? MODES[mode].depart}</p>
       <ul className="times">
         {l.cuissons[mode].map((t) => (
           <li key={t.decoupe}>
             <span>{t.decoupe}<br /><span className="duree">{duree(t)}</span></span>
-            <button type="button" className="go" onClick={() => lancer(t.max, `${l.nom} · ${t.decoupe}`)}>⏱ {t.max} min</button>
+            <SiteButton variant="soft" onClick={() => lancer(t.max, `${l.nom} · ${t.decoupe}`)}>⏱ {t.max} min</SiteButton>
           </li>
         ))}
       </ul>
@@ -197,7 +178,7 @@ function ListeEnParties({ entrees, balise: Balise, facteur }: { entrees: Ligne[]
 }
 
 export function PageRecette({ id, extra, params }: { id: string; extra: string; params: URLSearchParams }) {
-  const { listeRecettes } = useNavigation();
+  const { listeRecettes, onglets } = useNavigation();
   const r = recetteDe(id);
   if (!r) return <Introuvable />;
   const choix = r.portions ?? [];
@@ -206,6 +187,7 @@ export function PageRecette({ id, extra, params }: { id: string; extra: string; 
   const facteur = r.personnes && pers ? pers / r.personnes : 1;
   const suiteDe = (n?: number) => (n === r.personnes ? '' : `?pers=${n}`);
   const suite = suiteDe(pers);
+  const lien = `${location.href.split('#')[0]}${adresseRecette(r.id)}${suite}`;
   return (
     <>
       <a className="back" href={listeRecettes}>← Recettes</a>
@@ -213,27 +195,25 @@ export function PageRecette({ id, extra, params }: { id: string; extra: string; 
       <p className="muted">{joindre([pers && `${pers} pers.`, ...temps(r)])}</p>
       {r.photo && <img className="photo" src={r.photo} alt={r.titre} />}
       <div className="boutons-recette">
-        <button
-          className="partager autre-recette" type="button"
-          onClick={() => { ouvrirOnglet(r.id, adresseRecette(r.id) + suite, Math.round(scrollY)); aller(listeRecettes); }}
-        >
-          ＋ Ouvrir une autre recette
-        </button>
-        <button className="partager" type="button" onClick={() => ouvrirQr(r.id, suite)}>▦ QR code / partager</button>
-        <BoutonCopier className="partager" texte="🔗 Copier le lien" copie="✓ Lien copié" url={lienRecette(r, suite)} />
+        {!onglets.length && (
+          <SiteButton onClick={() => { ouvrirOnglet(r.id, adresseRecette(r.id) + suite, Math.round(scrollY)); aller(listeRecettes); }}>＋ Ouvrir une autre recette</SiteButton>
+        )}
+        <SiteButton onClick={() => ouvrirQr(r.id, suite)}>▦ QR code / partager</SiteButton>
+        <SiteCopyButton value={lien} copiedLabel="✓ Lien copié">🔗 Copier le lien</SiteCopyButton>
       </div>
       <h2>Ingrédients</h2>
       {!!choix.length && (
-        <div className="tabs pas-imprimer" role="tablist" aria-label="Nombre de personnes">
-          {choix.map((n) => (
-            <button key={n} className="tab" type="button" role="tab" aria-selected={n === pers} onClick={() => aller(adresseRecette(r.id) + suiteDe(n), true)}>{n} personnes</button>
-          ))}
+        <div className="pas-imprimer">
+          <SiteFilters
+            aria-label="Nombre de personnes" value={String(pers)} onValueChange={(n) => aller(adresseRecette(r.id) + suiteDe(Number(n)), true)}
+            options={choix.map((n) => ({ value: String(n), label: `${n} personnes` }))}
+          />
         </div>
       )}
       <ListeEnParties entrees={r.ingredients} balise="ul" facteur={facteur} />
       <h2>Étapes</h2>
       <ListeEnParties entrees={r.etapes} balise="ol" facteur={facteur} />
-      <button className="partager" type="button" onClick={() => feter('À table !')}>🎉 C'est prêt !</button>
+      <SiteButton onClick={() => feter('À table !')}>🎉 C'est prêt !</SiteButton>
       {r.notes && <><h2>Notes</h2><p>{r.notes}</p></>}
       {!!r.photos?.length && (
         <>
@@ -246,7 +226,12 @@ export function PageRecette({ id, extra, params }: { id: string; extra: string; 
           ))}
         </>
       )}
-      {extra === 'qr' && <Partage recette={r} suite={suite} />}
+      {extra === 'qr' && (
+        <SiteShareDialog
+          title={r.titre} url={lien} qrSvg={qrSvg(lien)} onClose={quitterQr}
+          description="Scanne ce QR code avec l'appareil photo d'un téléphone pour ouvrir la recette."
+        />
+      )}
     </>
   );
 }

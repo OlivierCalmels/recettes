@@ -7,7 +7,8 @@ et recettes personnelles.
 ## Structure
 
 - `data/recettes.ts`, `data/legumes.ts` : les recettes, les légumes et leurs temps de cuisson
-- `src/` : pages, onglets, minuteur, partage, style
+- `src/` : pages, navigation, style
+- `src/iris/` : composants du design system Iris (cartes, filtres, onglets, minuteur, partage…), copiés, à corriger là-bas d'abord
 - `public/` : fichiers recopiés tels quels (photos, icônes, page 404, image de partage)
 - `public/parametres.js`, `sw.js`, `impression.css`, `qrcode.js` (Kazuhiko Arase, licence MIT) : modèles communs du dépôt privé `agents-skills`, à corriger là-bas d'abord
 - `public/iris-celebrations.js` : animations du design system Iris (fin du minuteur, bouton « C'est prêt ! »)

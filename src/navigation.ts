@@ -67,8 +67,10 @@ export function fermerOnglet(id: string) {
   const i = etat.onglets.findIndex((o) => o.id === id);
   if (i < 0) return;
   const reste = etat.onglets.filter((o) => o.id !== id);
-  poserOnglets(reste);
-  if (id === idCourant()) aller((reste[i] ?? reste[i - 1] ?? { h: etat.listeRecettes }).h, true);
+  if (id !== idCourant()) return poserOnglets(reste);
+  etat = { ...etat, onglets: reste };
+  ecrire('onglets', reste);
+  aller((reste[i] ?? reste[i - 1] ?? { h: etat.listeRecettes }).h, true);
 }
 // Retient où en est la lecture, pour y revenir en changeant d'onglet.
 function noterPosition() {
@@ -164,7 +166,7 @@ export function demarrer(monter: () => void) {
     if (!a) return;
     ev.preventDefault();
     // D'un onglet à l'autre, on remplace l'adresse : le bouton retour ramène à la liste, pas à chaque aller-retour.
-    aller(a.getAttribute('href')!, !!a.closest('.onglet') && !!idCourant());
+    aller(a.getAttribute('href')!, !!a.closest('.iris-site-tab-strip__tab') && !!idCourant());
   });
   afficher(depart);
   flushSync(monter);

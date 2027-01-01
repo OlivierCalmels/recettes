@@ -1,209 +1,82 @@
+/* Couleurs et réglages propres au site. Les composants (cartes, filtres, onglets…) sont dans iris/. */
 :root {
-  --bg: #fbf7f2;
-  --card: #ffffff;
-  --text: #2b2420;
-  --muted: #7a6f66;
-  --line: #ece4da;
-  --accent: #c2571a;
-  --accent-soft: #fbe9dc;
-  --pr-fond: var(--card);
-  --pr-encre: var(--text);
-  --pr-accent: var(--accent);
-  --pr-accent-encre: #fff;
+  --iris-site-bg: #fbf7f2;
+  --iris-site-surface: #ffffff;
+  --iris-site-text: #2b2420;
+  --iris-site-muted: #7a6f66;
+  --iris-site-line: #ece4da;
+  --iris-site-accent: #c2571a;
+  --iris-site-accent-soft: #fbe9dc;
+  --iris-site-on-accent: #fff;
+  /* Place du bouton Paramètres */
+  --iris-site-header-end: 70px;
+  --iris-site-bar-end: 46px;
+  --pr-fond: var(--iris-site-surface);
+  --pr-encre: var(--iris-site-text);
+  --pr-accent: var(--iris-site-accent);
+  --pr-accent-encre: var(--iris-site-on-accent);
   --pr-position: fixed;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1714;
-    --card: #26201c;
-    --text: #f1e9e1;
-    --muted: #a9998b;
-    --line: #3a312b;
-    --accent: #f08a4b;
-    --accent-soft: #3d2a1e;
-    --pr-accent-encre: #1b1714;
+    --iris-site-bg: #1b1714;
+    --iris-site-surface: #26201c;
+    --iris-site-text: #f1e9e1;
+    --iris-site-muted: #a9998b;
+    --iris-site-line: #3a312b;
+    --iris-site-accent: #f08a4b;
+    --iris-site-accent-soft: #3d2a1e;
+    --iris-site-on-accent: #1b1714;
   }
 }
 
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  padding-bottom: 5rem;
-}
-a { color: var(--accent); }
-
-.top {
-  position: sticky; top: 0; z-index: 2;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  min-height: 70px; display: flex; align-items: center;
-  padding: .75rem 70px .75rem 1rem;
-}
-.brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--text); }
-
-main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+body { padding-bottom: 5rem; }
 h1 { font-size: 1.6rem; margin: .5rem 0 .25rem; }
 h2 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
-h3 { font-size: 1rem; margin: 1.1rem 0 .35rem; color: var(--accent); }
-.muted { color: var(--muted); }
+h3 { font-size: 1rem; margin: 1.1rem 0 .35rem; color: var(--iris-site-accent); }
+.muted { color: var(--iris-site-muted); }
 .back { display: inline-block; margin-bottom: .5rem; text-decoration: none; }
 
-.search {
-  width: 100%; padding: .7rem .9rem; font-size: 1rem;
-  border: 1px solid var(--line); border-radius: 12px;
-  background: var(--card); color: var(--text);
-}
+/* Espaces entre les composants */
+main > .iris-site-card-grid, .iris-site-filters--pills + .list { margin-top: 1rem; }
+.iris-site-filters--grid { margin: 1rem 0 .5rem; }
+.iris-site-filters--pills { margin-top: .75rem; }
+main > .iris-site-button { margin-top: .5rem; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .75rem; }
-.card {
-  display: block; text-decoration: none; color: var(--text);
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-  padding: 1rem;
-}
-.card .icone { font-size: 2rem; display: block; }
-.card strong { display: block; margin-top: .25rem; }
-.list .card { margin-bottom: .6rem; }
-
-.tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: .4rem; margin: 1rem 0 .5rem; }
-.tab {
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
-  padding: .5rem .3rem; border-radius: 12px; font-size: .85rem; line-height: 1.25; cursor: pointer;
-}
-.tab[aria-selected="true"], .tab[aria-pressed="true"], .theme[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--pr-accent-encre); }
-.nb { opacity: .7; font-variant-numeric: tabular-nums; }
-
-/* Accueil : deux grands boutons */
-.choix { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-top: 1rem; }
-.choix .card { text-align: center; padding: 2rem .75rem; }
-.choix .icone { font-size: 3rem; line-height: 1.2; }
-.choix strong { font-size: 1.1rem; }
-
-/* Recettes : raccourcis par thème */
-.themes { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; }
-.theme {
-  border: 1px solid var(--line); background: var(--accent-soft); color: var(--text);
-  min-height: 40px; padding: .4rem .75rem; border-radius: 999px; font-size: .85rem; cursor: pointer;
-}
-.search + .grid { margin-top: 1rem; }
-.themes + .list { margin-top: 1rem; }
-
-.depart { background: var(--accent-soft); border-radius: 10px; padding: .6rem .8rem; font-size: .92rem; }
-
+/* Légume */
+.depart { background: var(--iris-site-accent-soft); border-radius: 10px; padding: .6rem .8rem; font-size: .92rem; }
 .times { list-style: none; padding: 0; margin: .75rem 0 0; }
 .times li {
   display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-  padding: .7rem 0; border-bottom: 1px solid var(--line);
+  padding: .7rem 0; border-bottom: 1px solid var(--iris-site-line);
 }
 .times .duree { font-weight: 700; white-space: nowrap; }
-.go {
-  border: 0; background: var(--accent-soft); color: var(--accent);
-  border-radius: 10px; padding: .45rem .6rem; font-size: .9rem; cursor: pointer; white-space: nowrap;
-}
-
 ul.plain { padding-left: 1.2rem; }
 ol li, ul.plain li { margin-bottom: .35rem; }
 
-.minuteur {
-  position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%);
-  width: calc(100% - 2rem); max-width: 480px;
-  display: flex; align-items: center; gap: .75rem;
-  background: var(--text); color: var(--bg);
-  border-radius: 14px; padding: .75rem 1rem; box-shadow: 0 6px 24px rgba(0,0,0,.25);
-}
-.minuteur[hidden] { display: none; }
-.minuteur span { flex: 1; font-size: .9rem; }
-.minuteur strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
-.minuteur button { border: 0; border-radius: 10px; padding: .45rem .7rem; cursor: pointer; }
-.minuteur.fini { background: var(--accent); color: #fff; }
-
-.partager {
-  margin-top: .5rem;
-  border: 1px solid var(--line); background: var(--card); color: var(--text);
-  border-radius: 10px; padding: .45rem .8rem; font-size: .9rem; cursor: pointer;
-}
-.partager:hover { border-color: var(--accent); }
-
-.partage {
-  width: calc(100% - 2rem); max-width: 380px;
-  border: 0; border-radius: 18px; padding: 1.25rem;
-  background: var(--card); color: var(--text); text-align: center;
-  box-shadow: 0 10px 40px rgba(0,0,0,.3);
-}
-.partage::backdrop { background: rgba(0,0,0,.45); }
-.partage h2 { margin-top: 0; }
-.partage .qr { background: #fff; border-radius: 12px; padding: .5rem; margin: .75rem auto; max-width: 280px; }
-.partage .qr svg { display: block; width: 100%; height: auto; }
-.partage .lien { font-size: .8rem; color: var(--muted); word-break: break-all; }
-.partage .avert { font-size: .85rem; background: var(--accent-soft); border-radius: 10px; padding: .5rem .7rem; }
-.partage .actions { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-top: .75rem; }
-.partage .actions button {
-  border: 1px solid var(--line); background: var(--bg); color: var(--text);
-  border-radius: 10px; padding: .5rem .8rem; font-size: .9rem; cursor: pointer;
-}
-.partage .actions .principal { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-/* Photos de recettes */
+/* Recette */
 .photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin: .5rem 0 1rem; }
 .galerie { margin: 0 0 1rem; }
 .galerie .photo { margin-bottom: .3rem; }
-.card.avec-photo { display: flex; gap: .8rem; align-items: center; padding: .6rem; }
-.card .vignette { width: 72px; height: 72px; flex: 0 0 72px; object-fit: cover; border-radius: 10px; }
 .boutons-recette { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .5rem; }
-.boutons-recette .partager { margin: 0; }
-
-/* Onglets : la barre remplace l'en-tête et loge aussi le bouton Paramètres (46 px) */
-.multi { --pr-haut: 0px; --pr-droite: 0px; }
-.multi .top { display: none; }
-.onglets {
-  position: sticky; top: 0; z-index: 2; height: 46px;
-  display: flex; padding-right: 46px;
-  background: var(--line);
-}
-.onglets[hidden] { display: none; }
-.onglets-liste { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.onglets-liste::-webkit-scrollbar { display: none; }
-.onglet {
-  flex: 1 0 auto; width: 7.5rem; max-width: 15rem; min-width: 0;
-  display: flex; align-items: stretch; border-right: 1px solid var(--bg);
-}
-.onglet a {
-  flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 .6rem;
-  color: var(--text); text-decoration: none; font-size: .82rem; line-height: 1.2;
-}
-.onglet a span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
-.onglet button { display: none; width: 34px; flex: none; border: 0; padding: 0; background: none; color: inherit; font-size: 1.3rem; cursor: pointer; }
-.onglet.actif { width: 9.5rem; background: var(--bg); box-shadow: inset 0 3px var(--accent); }
-.onglet.actif a { font-weight: 700; padding-right: 0; }
-.onglet.actif button { display: block; }
-.onglet-plus { flex: none; width: 44px; display: grid; place-items: center; font-size: 1.2rem; text-decoration: none; }
-.onglets a:focus-visible, .onglets button:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-@media (min-width: 700px) {
-  .onglet, .onglet.actif { width: 13rem; }
-  .onglet button { display: block; }
-}
-.multi main { padding-top: .4rem; }
-@media screen { .multi main > .photo { aspect-ratio: auto; height: 130px; margin: .3rem 0 .6rem; } }
-.multi main:has(.boutons-recette) > .back, .multi .autre-recette { display: none; }
-.multi main:has(.boutons-recette) > h1 { font-size: 1.35rem; margin: .2rem 0 0; }
-.multi main:has(.boutons-recette) > h1 + .muted { margin: 0 0 .4rem; }
-
-.ligne { position: relative; }
-.ligne .card { padding-right: 60px; }
 .en-onglet {
-  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-  width: 44px; height: 44px; border: 0; border-radius: 12px; padding: 0;
-  background: var(--accent-soft); color: var(--accent); font-size: 1.2rem; cursor: pointer;
+  display: block; width: 44px; height: 44px; border: 0; border-radius: 12px; padding: 0;
+  background: var(--iris-site-accent-soft); color: var(--iris-site-accent); font-size: 1.2rem; cursor: pointer;
 }
-.en-onglet[aria-pressed="true"] { background: var(--accent); color: var(--pr-accent-encre); }
+.en-onglet[aria-pressed="true"] { background: var(--iris-site-accent); color: var(--iris-site-on-accent); }
+
+/* Avec des onglets : la barre loge le bouton Paramètres (46 px) et la recette se resserre. */
+body:has(.iris-site-tab-strip) { --pr-haut: 0px; --pr-droite: 0px; }
+body:has(.iris-site-tab-strip) main { padding-top: .4rem; }
+@media screen { body:has(.iris-site-tab-strip) main > .photo { aspect-ratio: auto; height: 130px; margin: .3rem 0 .6rem; } }
+body:has(.iris-site-tab-strip) main:has(.boutons-recette) > .back { display: none; }
+body:has(.iris-site-tab-strip) main:has(.boutons-recette) > h1 { font-size: 1.35rem; margin: .2rem 0 0; }
+body:has(.iris-site-tab-strip) main:has(.boutons-recette) > h1 + .muted { margin: 0 0 .4rem; }
 
 /* Impression : une recette tient en général sur une page A4. Le reste est dans impression.css. */
 @media print {
   body { padding: 0 !important; }
-  main { max-width: none; padding: 0; }
-  .top, .back, .minuteur, .search { display: none !important; }
+  .back { display: none !important; }
   h1 { margin-top: 0; }
   h2 { margin: 4mm 0 1.5mm; }
   h3 { margin: 3mm 0 1mm; }
@@ -212,7 +85,4 @@ ol li, ul.plain li { margin-bottom: .35rem; }
   .galerie { display: inline-block; width: 48%; vertical-align: top; }
   .times { columns: 2; column-gap: 10mm; }
   .times li { padding: 1.5mm 0; }
-  .card { break-inside: avoid; }
-  .tabs { display: block; }
-  .tab[aria-selected="true"], .tab[aria-pressed="true"], .theme[aria-pressed="true"] { display: inline-block !important; }
 }
