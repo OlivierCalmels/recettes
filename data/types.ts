@@ -14,7 +14,12 @@ export interface Legume {
 }
 
 export interface TypePlat { nom: string; icone: string; vide: string }
-export interface Theme { nom: string; icone: string }
+export interface Theme {
+  nom: string;
+  icone: string;
+  /** Affiché aussi sur la carte et la page de chaque recette. */
+  etiquette?: boolean;
+}
 /** Une ligne, ou le titre d'une nouvelle partie. */
 export type Ligne = string | { partie: string };
 /** Mode d'emploi des champs : en tête de recettes.ts. */

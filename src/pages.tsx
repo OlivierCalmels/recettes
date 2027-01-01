@@ -9,7 +9,8 @@ import { adresseRecette, aTheme, duree, enParties, norm, quantites, recetteDe } 
 import { qrSvg } from './qr';
 
 const joindre = (infos: (string | number | false | undefined)[]) => infos.filter(Boolean).join(' · ');
-const temps = (r: Recette) => [r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`];
+const etiquettes = (r: Recette) => (r.themes ?? []).map((t) => THEMES[t]).filter((t) => t?.etiquette).map((t) => `${t.icone} ${t.nom}`);
+const resume = (r: Recette) => [r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`, ...etiquettes(r)];
 
 export function Accueil() {
   const nb = (n: number, mot: string) => `${n} ${mot}${n > 1 ? 's' : ''}`;
@@ -116,7 +117,7 @@ function CarteRecette({ recette: r }: { recette: Recette }) {
   const ouvert = useNavigation().onglets.some((o) => o.id === r.id);
   return (
     <SiteCard
-      href={adresseRecette(r.id)} image={r.photo} title={r.titre} subtitle={joindre(temps(r))}
+      href={adresseRecette(r.id)} image={r.photo} title={r.titre} subtitle={joindre(resume(r))}
       action={(
         <button
           className="en-onglet" type="button" aria-pressed={ouvert}
@@ -192,7 +193,7 @@ export function PageRecette({ id, extra, params }: { id: string; extra: string; 
     <>
       <a className="back" href={listeRecettes}>← Recettes</a>
       <h1>{r.titre}</h1>
-      <p className="muted">{joindre([pers && `${pers} pers.`, ...temps(r)])}</p>
+      <p className="muted">{joindre([pers && `${pers} pers.`, ...resume(r)])}</p>
       {r.photo && <img className="photo" src={r.photo} alt={r.titre} />}
       <div className="boutons-recette">
         {!onglets.length && (
