@@ -615,4 +615,34 @@ window.RECETTES = [
     notes:
       "D'après une recette de Picnic, 20 minutes au total. Sauce trop épaisse : l'allonger avec un peu d'eau chaude. Variantes : de la truite à la place du saumon, et quelques cacahuètes concassées par-dessus pour le croquant.",
   },
+  {
+    id: "spaetzle-chorizo-champignons-comte",
+    titre: "Spaetzle au chorizo, champignons et comté",
+    type: "plat",
+    themes: ["feculents"],
+    legumes: [],
+    personnes: 4,
+    preparation: 10,
+    cuisson: 10,
+    ingredients: [
+      "600 g de spaetzle",
+      "100 g de chorizo doux",
+      "500 g de champignons de Paris",
+      "100 g de comté",
+      "100 ml de crème fraîche liquide",
+      "1 botte de ciboulette fraîche",
+      "½ citron jaune",
+      "30 g de beurre demi-sel (ou un filet d'huile d'olive)",
+      "Sel, poivre",
+    ],
+    etapes: [
+      "Tailler le chorizo en petits dés et les champignons en quartiers. Râper le comté et ciseler la ciboulette.",
+      "Mettre le chorizo et les champignons dans une poêle, à feu moyen-vif, et les cuire 6 à 7 minutes en remuant souvent.",
+      "En parallèle, chauffer le beurre (ou l'huile d'olive) dans une seconde poêle à feu moyen et y dorer les 600 g de spaetzle 7 à 8 minutes, en remuant souvent.",
+      "Ajouter au chorizo et aux champignons les 100 ml de crème et un filet de jus de citron. Saler, poivrer et mélanger.",
+      "Répartir les spaetzle grillés dans les assiettes, napper de sauce et finir avec la ciboulette et le comté.",
+    ],
+    notes:
+      "D'après une recette de Picnic, 20 minutes au total. Leur liste de courses compte le beurre, mais leurs étapes utilisent l'huile d'olive : les deux conviennent. Goûter avant de saler, le chorizo et le comté le sont déjà. Pour plus de légumes : ajouter des petits pois précuits dans la poêle de chorizo et champignons.",
+  },
 ];
