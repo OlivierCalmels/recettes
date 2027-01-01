@@ -1,5 +1,7 @@
+import type { Legume, Mode } from "./types";
+
 // Modes de cuisson. Le "depart" précise à partir de quand on compte le temps.
-window.MODES = {
+export const MODES: Record<string, Mode> = {
   cocotte: {
     nom: "Cocotte-minute",
     icone: "♨️",
@@ -24,7 +26,7 @@ window.MODES = {
 
 // Un légume par entrée. Les temps sont en minutes (min–max) :
 // "min" = encore un peu croquant, "max" = fondant.
-window.LEGUMES = [
+export const LEGUMES: Legume[] = [
   {
     id: "brocoli",
     nom: "Brocoli",

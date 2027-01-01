@@ -1,3 +1,5 @@
+import type { Recette, Theme, TypePlat } from "./types";
+
 // Tes recettes. Modèle d'une entrée :
 // {
 //   id: "carottes-vichy",            // identifiant unique, sans espace ni accent
@@ -14,17 +16,17 @@
 //   // Les quantités entre accolades marchent aussi dans les étapes.
 //   // Recette en plusieurs parties : glisser { partie: "Sauce" } dans ingredients ou etapes, avant les lignes concernées.
 //   notes: "Facultatif",
-//   photo: "images/mon-plat.jpg",  // facultatif, photo dans le dossier images/
+//   photo: "images/mon-plat.jpg",  // facultatif, photo dans le dossier public/images/
 //   photos: [{ src: "images/etape.jpg", legende: "…" }]  // facultatif, photos en plus, en bas de la recette
 // }
 // Classement de la page Recettes, dans l'ordre d'affichage.
-window.TYPES = {
+export const TYPES: Record<string, TypePlat> = {
   entree: { nom: "Entrées et apéros", icone: "🥗", vide: "Pas encore d'entrée." },
   plat: { nom: "Plats", icone: "🍽️", vide: "Pas encore de plat." },
   dessert: { nom: "Desserts", icone: "🍰", vide: "Pas encore de dessert." },
 };
 // Boutons raccourcis. Un thème sans recette ne s'affiche pas.
-window.THEMES = {
+export const THEMES: Record<string, Theme> = {
   rapide: { nom: "30 min max", icone: "⚡" }, // préparation + cuisson, calculé
   "sans-viande": { nom: "Sans viande", icone: "🌿" },
   volaille: { nom: "Volaille", icone: "🍗" },
@@ -36,7 +38,7 @@ window.THEMES = {
   picnic: { nom: "Picnic", icone: "🛒", etiquette: true }, // recettes de l'appli Picnic ; etiquette : affiché aussi sur chaque recette
 };
 
-window.RECETTES = [
+export const RECETTES: Recette[] = [
   {
     id: "houmous-maison",
     titre: "Houmous maison",

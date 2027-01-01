@@ -1,29 +1,32 @@
 # Mes recettes
 
-Site statique (HTML, CSS, JavaScript, sans dépendance) pour GitHub Pages :
-temps de cuisson par légume selon le mode (cocotte-minute, vapeur, eau bouillante)
+Site en React, construit par Vite en HTML, CSS et JavaScript pour GitHub Pages :
+temps de cuisson par légume selon le mode (cocotte-minute, vapeur, eau bouillante, four)
 et recettes personnelles.
 
 ## Structure
 
-- `index.html` : la page unique du site
-- `data/legumes.js` : les légumes et leurs temps de cuisson
-- `data/recettes.js` : les recettes
-- `assets/` : style et logique (recherche, pages, minuteur, QR code de partage)
-- `parametres.js`, `sw.js`, `impression.css`, `qrcode.js` (Kazuhiko Arase, licence MIT) : modèles communs du dépôt privé `agents-skills`, à corriger là-bas d'abord
-- `404.html`, `apercu.jpg` : page introuvable et image de partage
+- `data/recettes.ts`, `data/legumes.ts` : les recettes, les légumes et leurs temps de cuisson
+- `src/` : pages, navigation, style
+- `src/iris/` : composants du design system Iris (cartes, filtres, onglets, minuteur, partage…), copiés, à corriger là-bas d'abord
+- `public/` : fichiers recopiés tels quels (photos, icônes, page 404, image de partage)
+- `public/parametres.js`, `sw.js`, `impression.css`, `qrcode.js` (Kazuhiko Arase, licence MIT) : modèles communs du dépôt privé `agents-skills`, à corriger là-bas d'abord
+- `public/iris-celebrations.js` : animations du design system Iris (fin du minuteur, bouton « C'est prêt ! »)
+
+## Travailler sur le site
+
+Node 22 ou plus récent : `npm install`, puis `npm run dev`. `npm run build` vérifie les types et construit `dist/`.
 
 ## Ajouter un légume ou une recette
 
-Ajouter une entrée dans `data/legumes.js` ou `data/recettes.js` en suivant
+Ajouter une entrée dans `data/legumes.ts` ou `data/recettes.ts` en suivant
 le modèle déjà présent. Une recette apparaît automatiquement sur la page des
 légumes listés dans son champ `legumes`.
 
 Chaque recette a un `type` (entrée, plat, dessert) et des `themes` : les listes `TYPES` et `THEMES`
-sont en haut de `data/recettes.js`. Le thème « 30 min max » se calcule tout seul.
+sont en haut de `data/recettes.ts`. Le thème « 30 min max » se calcule tout seul.
 
-Une nouvelle photo se met dans `images/` **et** dans la liste `FICHIERS`, en haut de `sw.js` :
-sans cela, elle manquerait hors ligne.
+Une nouvelle photo se met dans `public/images/`. Elle est ajoutée toute seule à la copie hors ligne.
 
 ## Onglets
 
@@ -39,11 +42,10 @@ minuteur en cours sont gardés sur l'appareil.
 
 ## Publier sur GitHub Pages
 
-1. Pousser ces fichiers à la racine du dépôt (branche `main`).
-2. Dans le dépôt : Settings → Pages → Source « Deploy from a branch », branche `main`, dossier `/ (root)`.
-3. Le site est en ligne quelques minutes plus tard sur `https://<pseudo>.github.io/<dépôt>/`.
+Chaque envoi sur `main` lance `.github/workflows/publier.yml`, qui construit le site et le met en ligne.
+Si la construction échoue (erreur dans une recette, par exemple), le site en ligne ne change pas.
 
-Le site fonctionne aussi en ouvrant simplement `index.html` dans un navigateur.
+Réglage à faire une fois : Settings → Pages → Source « GitHub Actions ».
 
 ## Adresses partageables
 

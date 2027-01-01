@@ -4,22 +4,7 @@
 const NOM = 'hors-ligne:/recettes/'; // unique : tous les sites de oliviercalmels.github.io partagent le même stockage
 // Tous les fichiers du site. Un dossier s'écrit « dossier/ », pas « dossier/index.html ».
 const FICHIERS = [
-  './', '404.html', 'impression.css', 'parametres.js', 'qrcode.js', 'manifest.webmanifest',
-  'assets/app.js', 'assets/style.css', 'data/legumes.js', 'data/recettes.js',
-  'icone-cocotte-180.png', 'icone-cocotte-192.png', 'icone-cocotte-512.png',
-  'apple-touch-icon.png', // ancienne adresse, gardée exprès : une page en cache peut encore la demander
-  'images/aubergines-parmigiana.jpg',
-  'images/chips-maison-egouttage.jpg',
-  'images/chips-maison-torchon.jpg',
-  'images/chips-maison.jpg',
-  'images/escalope-veau-normande-riz.jpg',
-  'images/jarret-cocotte.jpg',
-  'images/jarret-legumes-prepares.jpg',
-  'images/nouilles-sautees-poulet-poivrons.jpg',
-  'images/orzotto-lardons-potimarron.jpg',
-  'images/saucisses-boulettes-ble-tomate.jpg',
-  'images/saucisses-lentilles.jpg',
-  'images/tarte-aux-courgettes.jpg'
+  './' // liste complète écrite à la construction (vite.config.ts)
 ].map(f => new URL(f, self.registration.scope).href);
 
 const CACHE = NOM, MODE = NOM + '-mode';
