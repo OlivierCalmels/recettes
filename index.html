@@ -18,30 +18,15 @@
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="impression.css" media="print">
 </head>
 <body>
-  <header class="top">
-    <a href="#/" class="brand">🍲 Mes recettes</a>
-  </header>
-
-  <nav id="onglets" class="onglets" aria-label="Recettes ouvertes" hidden></nav>
-
-  <main id="app" aria-live="polite"></main>
-
-  <div id="minuteur" class="minuteur" hidden>
-    <span id="minuteur-label"></span>
-    <strong id="minuteur-temps">00:00</strong>
-    <button id="minuteur-stop" type="button">Arrêter</button>
-  </div>
-
-  <dialog id="partage" class="partage"></dialog>
+  <!-- Ici et non dans <head> : doit passer après le style du site, que Vite ajoute en fin de <head>. -->
+  <link rel="stylesheet" href="impression.css" media="print">
+  <div id="root"></div>
 
   <script src="qrcode.js"></script>
-  <script src="data/legumes.js"></script>
-  <script src="data/recettes.js"></script>
-  <script src="assets/app.js"></script>
+  <script src="iris-celebrations.js"></script>
+  <script type="module" src="/src/main.tsx"></script>
   <script src="parametres.js" data-depot="OlivierCalmels/recettes"></script>
 </body>
 </html>
