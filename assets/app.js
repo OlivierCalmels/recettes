@@ -129,6 +129,9 @@
     draw();
   }
 
+  // Thèmes marqués « etiquette » : affichés sur la carte et la page de la recette.
+  const etiquettes = (r) => (r.themes || []).map((t) => THEMES[t]).filter((t) => t?.etiquette).map((t) => `${t.icone} ${t.nom}`);
+
   const aTheme = (r, t) => {
     if (t !== "rapide") return (r.themes || []).includes(t);
     const total = (r.preparation || 0) + (r.cuisson || 0);
@@ -204,7 +207,7 @@
   }
 
   function carteRecette(r) {
-    const t = [r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
+    const t = [r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`, ...etiquettes(r)].filter(Boolean).join(" · ");
     const img = r.photo ? `<img class="vignette" src="${esc(r.photo)}" alt="" loading="lazy">` : "";
     return `<div class="ligne"><a class="card${r.photo ? " avec-photo" : ""}" href="#/recette/${r.id}">${img}<span><strong>${esc(r.titre)}</strong><span class="muted">${esc(t)}</span></span></a>
       <button class="en-onglet" type="button" data-onglet="${esc(r.id)}" aria-label="Ouvrir ${esc(r.titre)} dans un onglet" title="Ouvrir dans un onglet">＋</button></div>`;
@@ -272,7 +275,7 @@
     const pers = choix.includes(demande) ? demande : r.personnes;
     const facteur = r.personnes ? pers / r.personnes : 1;
     const suite = pers === r.personnes ? "" : `?pers=${pers}`;
-    const infos = [pers && `${pers} pers.`, r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`].filter(Boolean).join(" · ");
+    const infos = [pers && `${pers} pers.`, r.preparation && `prép. ${r.preparation} min`, r.cuisson && `cuisson ${r.cuisson} min`, ...etiquettes(r)].filter(Boolean).join(" · ");
     const adresse = `#/recette/${encodeURIComponent(r.id)}${suite}`;
     if (onglets.length) ouvrirOnglet(r.id, adresse);
     app.innerHTML = `
