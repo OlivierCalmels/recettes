@@ -582,4 +582,37 @@ window.RECETTES = [
     notes:
       "La quiche lorraine traditionnelle se fait sans fromage : l'emmental est la version familiale, plus gratinée. Si le dessus dore trop vite, le couvrir d'une feuille d'aluminium.",
   },
+  {
+    id: "curry-saumon-coco-legumes-soleil",
+    titre: "Curry saumon-coco et légumes du soleil",
+    type: "plat",
+    themes: ["sans-viande", "feculents"],
+    legumes: ["courgette"],
+    personnes: 4,
+    preparation: 5,
+    cuisson: 15,
+    ingredients: [
+      "4 pavés de saumon",
+      "300 g de riz basmati",
+      "1 courgette",
+      "250 g de tomates cerises",
+      "200 ml de lait de coco",
+      "200 ml de crème de coco",
+      "2 c. à soupe de curry en poudre",
+      "½ botte de coriandre fraîche",
+      "1 c. à soupe d'huile de tournesol",
+      "Sel, poivre",
+    ],
+    etapes: [
+      "Lancer la cuisson des 300 g de riz en suivant le temps du paquet.",
+      "Laver la courgette et la tailler en petits dés ou en rondelles.",
+      "Chauffer l'huile à feu doux dans une casserole et y faire revenir les 2 c. à soupe de curry pendant 2 minutes, jusqu'à ce qu'il embaume.",
+      "Ajouter la courgette et bien l'enrober de curry. Verser les 200 ml de lait de coco et les 200 ml de crème de coco, puis laisser mijoter 7 à 10 minutes à feu moyen, selon la taille des morceaux.",
+      "Pendant ce temps, retirer la peau du saumon, le couper en gros cubes et laver les tomates cerises.",
+      "Mettre le saumon et les tomates dans la casserole, remuer délicatement, couvrir et cuire 5 minutes. Ouvrir un morceau de saumon pour contrôler : si le cœur est encore cru, prolonger de quelques minutes.",
+      "Saler, poivrer, puis servir avec le riz et la coriandre ciselée.",
+    ],
+    notes:
+      "D'après une recette de Picnic, 20 minutes au total. Sauce trop épaisse : l'allonger avec un peu d'eau chaude. Variantes : de la truite à la place du saumon, et quelques cacahuètes concassées par-dessus pour le croquant.",
+  },
 ];
